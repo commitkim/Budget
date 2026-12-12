@@ -48,6 +48,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.orbitmvi.orbit.compose.collectAsState
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.geonwoo.budget.R
+import com.geonwoo.budget.domain.model.localizedName
 import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.ui.component.AppFab
@@ -265,7 +268,7 @@ private fun BudgetRowItem(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
-                text = row.category?.name ?: "전체",
+                text = row.category?.localizedName() ?: stringResource(R.string.all),
                 style = MaterialTheme.typography.bodyLarge,
             )
             LinearProgressIndicator(

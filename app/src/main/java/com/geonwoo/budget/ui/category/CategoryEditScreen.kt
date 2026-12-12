@@ -48,6 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.orbitmvi.orbit.compose.collectAsState
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.geonwoo.budget.R
 import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.ui.component.CategoryIcon
@@ -75,11 +77,11 @@ fun CategoryEditScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(if (ui.editingId == null) "카테고리 추가" else "카테고리 수정")
+                    Text(stringResource(if (ui.editingId == null) R.string.cat_add_title else R.string.cat_edit_title))
                 },
                 navigationIcon = {
                     IconButton(onClick = onDone) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "뒤로")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
@@ -87,13 +89,13 @@ fun CategoryEditScreen(
                         IconButton(onClick = { vm.onAction(CategoryEditAction.Delete) }) {
                             Icon(
                                 Icons.Filled.Delete,
-                                contentDescription = "삭제",
+                                contentDescription = stringResource(R.string.delete),
                                 tint = MaterialTheme.colorScheme.error,
                             )
                         }
                     }
                     TextButton(onClick = { vm.onAction(CategoryEditAction.Save) }) {
-                        Text("저장", color = MaterialTheme.colorScheme.onSurface)
+                        Text(stringResource(R.string.save), color = MaterialTheme.colorScheme.onSurface)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -125,16 +127,16 @@ fun CategoryEditScreen(
                 onValueChange = { vm.onAction(CategoryEditAction.SetName(it)) },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !ui.isDefault,
-                label = { Text("이름") },
+                label = { Text(stringResource(R.string.cat_name_label)) },
                 singleLine = true,
             )
-            SectionLabel("색상")
+            SectionLabel(stringResource(R.string.cat_color_label))
             ColorRow(
                 colors = ui.palette,
                 selected = ui.colorArgb,
                 onSelect = { vm.onAction(CategoryEditAction.SetColor(it)) },
             )
-            SectionLabel("아이콘")
+            SectionLabel(stringResource(R.string.cat_icon_label))
             IconGrid(
                 icons = ui.icons,
                 selected = ui.iconKey,

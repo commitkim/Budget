@@ -11,6 +11,7 @@ import com.geonwoo.budget.data.local.entity.CategoryEntity
 import com.geonwoo.budget.data.local.entity.RecurringRuleEntity
 import com.geonwoo.budget.data.local.entity.TransactionEntity
 import com.geonwoo.budget.domain.model.AccountType
+import com.geonwoo.budget.domain.model.CategoryNameLocalizer
 import com.geonwoo.budget.domain.model.Frequency
 import com.geonwoo.budget.domain.model.LedgerScope
 import com.geonwoo.budget.domain.model.TransactionType
@@ -263,7 +264,7 @@ class BackupRepository @Inject constructor(
                     TransactionType.INCOME -> context.getString(R.string.tx_income)
                     TransactionType.TRANSFER -> context.getString(R.string.tx_transfer)
                 }
-                val catName = t.categoryId?.let { categories[it]?.name } ?: ""
+                val catName = t.categoryId?.let { categories[it]?.name }?.let { CategoryNameLocalizer.resolve(it) } ?: ""
                 val accName = t.accountId?.let { accounts[it]?.name } ?: ""
                 val toAccName = t.toAccountId?.let { accounts[it]?.name } ?: ""
                 sb.append(t.date.toString()).append(',')

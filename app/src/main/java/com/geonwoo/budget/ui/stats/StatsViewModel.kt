@@ -12,7 +12,9 @@ import com.geonwoo.budget.domain.model.Account
 import com.geonwoo.budget.domain.model.AccountType
 import com.geonwoo.budget.domain.model.Category
 import com.geonwoo.budget.domain.model.LedgerScope
+import com.geonwoo.budget.domain.model.CategoryNameLocalizer
 import com.geonwoo.budget.domain.model.TransactionType
+import com.geonwoo.budget.domain.model.localizedName
 import com.geonwoo.budget.domain.state.LedgerFilter
 import com.geonwoo.budget.domain.state.LedgerScopeSelection
 import com.geonwoo.budget.domain.state.MonthSelection
@@ -259,7 +261,7 @@ class StatsViewModel @Inject constructor(
                     .sortedByDescending { it.transaction.amount }
                     .take(5)
                     .map { item ->
-                        val catName = item.category?.name ?: "미분류"
+                        val catName = item.category?.localizedName() ?: ""
                         val memo = item.transaction.memo.trim()
                         TopExpenseItem(
                             id = item.transaction.id,
@@ -274,7 +276,7 @@ class StatsViewModel @Inject constructor(
 
                 val frequentExpenses = monthExpenses
                     .groupBy { item ->
-                        item.transaction.memo.trim().ifEmpty { item.category?.name ?: "미분류" }
+                        item.transaction.memo.trim().ifEmpty { item.category?.localizedName() ?: "" }
                     }
                     .mapNotNull { (title, list) ->
                         if (list.size < 2) return@mapNotNull null

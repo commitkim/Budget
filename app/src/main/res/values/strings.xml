@@ -163,6 +163,10 @@
     <string name="cat_msg_enter_name">Please enter a name</string>
     <string name="cat_msg_cannot_delete_default">Default categories cannot be deleted</string>
     <string name="cat_msg_cannot_delete">Cannot delete this category</string>
+    <string name="cat_default_badge">Default</string>
+    <string name="cat_empty">No categories yet. Tap + to add one.</string>
+    <string name="cat_reorder_save">Save order</string>
+    <string name="cat_reorder_edit">Edit order</string>
 
     <!-- Recurring -->
     <string name="rec_title">Recurring</string>

@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.geonwoo.budget.R
+import com.geonwoo.budget.domain.model.CategoryNameLocalizer
 import com.geonwoo.budget.ui.util.asString
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.orbitmvi.orbit.compose.collectAsState
@@ -313,7 +314,7 @@ private fun StatRow(
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
-                text = item.categoryName ?: "미분류",
+                text = item.categoryName?.let { CategoryNameLocalizer.resolve(it) } ?: stringResource(R.string.uncategorized),
                 style = MaterialTheme.typography.bodyLarge,
             )
             Text(
@@ -1026,7 +1027,7 @@ private fun ExpenseHighlightsCard(
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
-                            text = "${item.date.formatMd()} · ${item.categoryName}",
+                            text = "${item.date.formatMd()} · ${item.categoryName.ifEmpty { stringResource(R.string.uncategorized) }.let { CategoryNameLocalizer.resolve(it) }}",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

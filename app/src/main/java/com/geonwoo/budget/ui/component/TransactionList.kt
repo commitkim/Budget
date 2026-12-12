@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.geonwoo.budget.R
 import com.geonwoo.budget.data.mapper.TransactionWithCategoryDomain
 import com.geonwoo.budget.domain.model.TransactionType
+import com.geonwoo.budget.domain.model.localizedName
 import com.geonwoo.budget.ui.theme.Expense
 import com.geonwoo.budget.ui.theme.Income
 import com.geonwoo.budget.util.dayOfWeekShortKo
@@ -176,7 +177,7 @@ fun TransactionRow(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            val title = row.category?.name ?: when (row.transaction.type) {
+            val title = row.category?.localizedName() ?: when (row.transaction.type) {
                 TransactionType.TRANSFER -> stringResource(R.string.tx_transfer)
                 else -> stringResource(R.string.uncategorized)
             }

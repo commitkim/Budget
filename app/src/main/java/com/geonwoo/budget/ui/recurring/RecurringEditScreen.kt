@@ -63,6 +63,7 @@ import com.geonwoo.budget.domain.model.Account
 import com.geonwoo.budget.domain.model.Category
 import com.geonwoo.budget.domain.model.Frequency
 import com.geonwoo.budget.domain.model.TransactionType
+import com.geonwoo.budget.domain.model.localizedName
 import com.geonwoo.budget.ui.component.CategoryIcon
 import java.time.Instant
 import java.time.LocalDate
@@ -343,7 +344,7 @@ private fun CategoryGrid(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 CategoryIcon(c.iconKey, Color(c.colorArgb), size = 32)
-                Text(c.name, maxLines = 1, style = MaterialTheme.typography.labelMedium)
+                Text(c.localizedName(), maxLines = 1, style = MaterialTheme.typography.labelMedium)
             }
         }
     }

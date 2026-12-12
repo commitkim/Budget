@@ -52,6 +52,7 @@ import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.domain.model.Category
 import com.geonwoo.budget.domain.model.LedgerScope
+import com.geonwoo.budget.domain.model.localizedName
 import com.geonwoo.budget.ui.component.CategoryIcon
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -197,7 +198,7 @@ private fun CategoryGrid(
         ) { idx ->
             val c = categories[idx]
             CategoryCell(
-                label = c.name,
+                label = c.localizedName(),
                 selected = selectedId == c.id,
                 onClick = { onSelect(c.id) },
                 color = Color(c.colorArgb),

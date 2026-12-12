@@ -88,6 +88,7 @@ import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.domain.model.Account
 import com.geonwoo.budget.domain.model.Category
 import com.geonwoo.budget.domain.model.TransactionType
+import com.geonwoo.budget.domain.model.localizedName
 import com.geonwoo.budget.ui.component.CategoryIcon
 import com.geonwoo.budget.ui.theme.Expense
 import com.geonwoo.budget.ui.theme.Income
@@ -743,7 +744,7 @@ private fun CategoryGrid(
                     size = 40,
                 )
                 Text(
-                    text = c.name,
+                    text = c.localizedName(),
                     maxLines = 1,
                     style = MaterialTheme.typography.labelMedium,
                 )
@@ -899,7 +900,7 @@ private fun DefaultsSettingsSheet(
                         val next = if (defExpCatId == cat.id) null else cat.id
                         onSetExpenseDefault(next, defExpAccId)
                     },
-                    label = { Text(cat.name) },
+                    label = { Text(cat.localizedName()) },
                 )
             }
         }
@@ -935,7 +936,7 @@ private fun DefaultsSettingsSheet(
                         val next = if (defIncCatId == cat.id) null else cat.id
                         onSetIncomeDefault(next, defIncAccId)
                     },
-                    label = { Text(cat.name) },
+                    label = { Text(cat.localizedName()) },
                 )
             }
         }

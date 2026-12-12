@@ -163,6 +163,10 @@
     <string name="cat_msg_enter_name">이름을 입력해 주세요</string>
     <string name="cat_msg_cannot_delete_default">기본 카테고리는 삭제할 수 없어요</string>
     <string name="cat_msg_cannot_delete">삭제할 수 없어요</string>
+    <string name="cat_default_badge">기본</string>
+    <string name="cat_empty">카테고리가 없어요. + 버튼으로 추가해 주세요.</string>
+    <string name="cat_reorder_save">순서 저장</string>
+    <string name="cat_reorder_edit">순서 편집</string>
 
     <!-- Recurring -->
     <string name="rec_title">반복 거래</string>

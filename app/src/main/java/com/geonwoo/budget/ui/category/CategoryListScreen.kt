@@ -56,6 +56,9 @@ import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.orbitmvi.orbit.compose.collectAsState
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.geonwoo.budget.R
+import com.geonwoo.budget.domain.model.localizedName
 import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.domain.model.Category
@@ -90,17 +93,17 @@ fun CategoryListScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                title = { Text("카테고리") },
+                title = { Text(stringResource(R.string.cat_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "뒤로")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
                     IconButton(onClick = { reorderMode = !reorderMode }) {
                         Icon(
                             imageVector = if (reorderMode) Icons.Filled.Check else Icons.Filled.SwapVert,
-                            contentDescription = if (reorderMode) "순서 저장" else "순서 편집"
+                            contentDescription = stringResource(if (reorderMode) R.string.cat_reorder_save else R.string.cat_reorder_edit)
                         )
                     }
                 },
@@ -109,7 +112,7 @@ fun CategoryListScreen(
         },
         snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
-            AppFab(onClick = { onAdd(type) }, contentDescription = "추가")
+            AppFab(onClick = { onAdd(type) }, contentDescription = stringResource(R.string.add))
         },
     ) { padding ->
         Column(
@@ -130,14 +133,14 @@ fun CategoryListScreen(
                 Tab(
                     selected = tab == 0,
                     onClick = { tab = 0 },
-                    text = { Text("지출") },
+                    text = { Text(stringResource(R.string.tx_expense)) },
                     selectedContentColor = MaterialTheme.colorScheme.onSurface,
                     unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Tab(
                     selected = tab == 1,
                     onClick = { tab = 1 },
-                    text = { Text("수입") },
+                    text = { Text(stringResource(R.string.tx_income)) },
                     selectedContentColor = MaterialTheme.colorScheme.onSurface,
                     unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -151,7 +154,7 @@ fun CategoryListScreen(
                     contentAlignment = Alignment.TopCenter,
                 ) {
                     Text(
-                        text = "카테고리가 없어요. + 버튼으로 추가해 주세요.",
+                        text = stringResource(R.string.cat_empty),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -256,12 +259,12 @@ private fun CategoryRow(
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
-                text = category.name,
+                text = category.localizedName(),
                 style = MaterialTheme.typography.bodyLarge,
             )
             if (category.isDefault) {
                 Text(
-                    text = "기본",
+                    text = stringResource(R.string.cat_default_badge),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

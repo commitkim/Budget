@@ -138,18 +138,20 @@ class NotificationInboxViewModel @Inject constructor(
 
     private fun matchCategoryId(text: String, categories: List<Pair<Long, String>>): Long? {
         val rules = listOf(
-            listOf("스타벅스", "투썸", "이디야", "메가커피", "컴포즈", "카페", "커피") to "카페",
-            listOf("배달의민족", "배민", "요기요", "쿠팡이츠") to "배달",
-            listOf("GS25", "CU", "세븐일레븐", "이마트", "홈플러스", "롯데마트", "다이소", "올리브영") to "마트",
-            listOf("택시", "카카오T", "버스", "지하철", "티머니", "코레일", "SRT") to "교통",
-            listOf("주유", "GS칼텍스", "SK에너지", "현대오일뱅크", "하이패스") to "차량",
-            listOf("넷플릭스", "유튜브", "스포티파이", "멜론", "티빙", "웨이브", "쿠팡와우", "구독") to "구독",
-            listOf("병원", "약국", "의원", "치과", "한의원") to "의료",
-            listOf("식당", "김밥", "국밥", "치킨", "피자", "버거", "맥도날드") to "식비",
+            listOf("스타벅스", "투썸", "이디야", "메가커피", "컴포즈", "카페", "커피") to listOf("카페", "Cafe"),
+            listOf("배달의민족", "배민", "요기요", "쿠팡이츠") to listOf("배달", "Delivery"),
+            listOf("GS25", "CU", "세븐일레븐", "이마트", "홈플러스", "롯데마트", "다이소", "올리브영") to listOf("마트", "Groceries"),
+            listOf("택시", "카카오T", "버스", "지하철", "티머니", "코레일", "SRT") to listOf("교통", "Transit"),
+            listOf("주유", "GS칼텍스", "SK에너지", "현대오일뱅크", "하이패스") to listOf("차량", "Car"),
+            listOf("넷플릭스", "유튜브", "스포티파이", "멜론", "티빙", "웨이브", "쿠팡와우", "구독") to listOf("구독", "Subscriptions"),
+            listOf("병원", "약국", "의원", "치과", "한의원") to listOf("의료", "Health"),
+            listOf("식당", "김밥", "국밥", "치킨", "피자", "버거", "맥도날드") to listOf("식비", "Food"),
         )
-        for ((keywords, catHint) in rules) {
+        for ((keywords, catHints) in rules) {
             if (keywords.any { text.contains(it, ignoreCase = true) }) {
-                categories.firstOrNull { (_, name) -> name.contains(catHint) }?.let { return it.first }
+                categories.firstOrNull { (_, name) ->
+                    catHints.any { hint -> name.contains(hint, ignoreCase = true) }
+                }?.let { return it.first }
             }
         }
         return categories.firstOrNull { (_, name) -> text.contains(name, ignoreCase = true) }?.first
