@@ -21,6 +21,7 @@ kotlinxCoroutines = "1.9.0"
 kotlinxSerializationJson = "1.7.3"
 orbit = "12.0.1"
 junit = "4.13.2"
+mockk = "1.13.13"
 junitVersion = "1.1.5"
 espressoCore = "3.5.1"
 
@@ -71,6 +72,7 @@ orbit-compose = { group = "org.orbit-mvi", name = "orbit-compose", version.ref =
 orbit-test = { group = "org.orbit-mvi", name = "orbit-test", version.ref = "orbit" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 
