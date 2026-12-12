@@ -1,10 +1,12 @@
 package com.geonwoo.budget.ui.category
 
 import androidx.lifecycle.SavedStateHandle
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.local.dao.CategoryDao
 import com.geonwoo.budget.data.local.entity.CategoryEntity
 import com.geonwoo.budget.data.repository.CategoryRepository
 import com.geonwoo.budget.domain.model.TransactionType
+import com.geonwoo.budget.ui.util.UiText
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -63,7 +65,7 @@ class CategoryEditViewModelTest {
 
         vm.testWithInternalState(this) {
             containerHost.onAction(CategoryEditAction.Save)
-            expectSideEffect(CategoryEditEvent.Message("이름을 입력해 주세요"))
+            expectSideEffect(CategoryEditEvent.Message(UiText.Res(R.string.cat_msg_enter_name)))
         }
         assertEquals(0, dao.count())
     }

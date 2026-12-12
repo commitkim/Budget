@@ -19,7 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.geonwoo.budget.R
 import com.geonwoo.budget.ui.theme.Expense
 import com.geonwoo.budget.ui.theme.Income
 import com.geonwoo.budget.util.formatMoney
@@ -46,21 +48,21 @@ fun MonthSummaryCard(
         verticalAlignment = Alignment.CenterVertically
     ) {
         SummaryItem(
-            label = "수입",
+            label = stringResource(R.string.home_income),
             amount = income,
             color = Income,
             modifier = Modifier.weight(1f)
         )
         VerticalDivider()
         SummaryItem(
-            label = "지출",
+            label = stringResource(R.string.home_expense),
             amount = expense,
             color = Expense,
             modifier = Modifier.weight(1f)
         )
         VerticalDivider()
         SummaryItem(
-            label = "합계",
+            label = stringResource(R.string.home_balance),
             amount = total,
             color = if (total >= 0) MaterialTheme.colorScheme.onSurface else Expense,
             modifier = Modifier.weight(1f)

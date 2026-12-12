@@ -5,7 +5,9 @@ import android.content.Context
 import android.provider.Settings
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.datastore.AppSettingsStore
+import com.geonwoo.budget.ui.util.UiText
 import com.geonwoo.budget.data.notification.PaymentNotificationListenerService
 import com.geonwoo.budget.data.notification.PendingNotificationStore
 import com.geonwoo.budget.data.notification.PendingNotificationTx
@@ -37,7 +39,7 @@ sealed interface NotificationInboxAction {
 }
 
 sealed interface NotificationInboxEvent {
-    data class ShowMessage(val message: String) : NotificationInboxEvent
+    data class ShowMessage(val message: UiText) : NotificationInboxEvent
 }
 
 @HiltViewModel
@@ -101,7 +103,7 @@ class NotificationInboxViewModel @Inject constructor(
             TransactionType.TRANSFER -> activeAccounts.firstOrNull()?.id
         }
         if (accountId == null) {
-            postSideEffect(NotificationInboxEvent.ShowMessage("활성 계좌가 없어 등록할 수 없어요"))
+            postSideEffect(NotificationInboxEvent.ShowMessage(UiText.Res(R.string.notif_msg_no_account)))
             return
         }
         val typeCats = if (item.type == TransactionType.TRANSFER) {
@@ -131,7 +133,7 @@ class NotificationInboxViewModel @Inject constructor(
             )
         )
         store.remove(item.id)
-        postSideEffect(NotificationInboxEvent.ShowMessage("가계부에 등록했어요"))
+        postSideEffect(NotificationInboxEvent.ShowMessage(UiText.Res(R.string.notif_msg_recorded)))
     }
 
     private fun matchCategoryId(text: String, categories: List<Pair<Long, String>>): Long? {

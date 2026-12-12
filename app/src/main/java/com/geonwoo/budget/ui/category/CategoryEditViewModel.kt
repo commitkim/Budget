@@ -4,9 +4,11 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.repository.CategoryRepository
 import com.geonwoo.budget.domain.model.Category
 import com.geonwoo.budget.domain.model.TransactionType
+import com.geonwoo.budget.ui.util.UiText
 import com.geonwoo.budget.ui.component.iconKeys
 import com.geonwoo.budget.ui.theme.CategoryPalette
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -37,7 +39,7 @@ sealed interface CategoryEditAction {
 
 sealed interface CategoryEditEvent {
     data object Done : CategoryEditEvent
-    data class Message(val text: String) : CategoryEditEvent
+    data class Message(val text: UiText) : CategoryEditEvent
 }
 
 @HiltViewModel
@@ -79,7 +81,7 @@ class CategoryEditViewModel @Inject constructor(
             CategoryEditAction.Save -> {
                 val s = state
                 if (s.name.isBlank()) {
-                    postSideEffect(CategoryEditEvent.Message("이름을 입력해 주세요"))
+                    postSideEffect(CategoryEditEvent.Message(UiText.Res(R.string.cat_msg_enter_name)))
                     return@intent
                 }
                 if (s.editingId == null) {
@@ -104,7 +106,7 @@ class CategoryEditViewModel @Inject constructor(
                 val id = state.editingId ?: return@intent
                 val n = repo.delete(id)
                 if (n == 0) {
-                    postSideEffect(CategoryEditEvent.Message("삭제할 수 없어요"))
+                    postSideEffect(CategoryEditEvent.Message(UiText.Res(R.string.cat_msg_cannot_delete)))
                 } else {
                     postSideEffect(CategoryEditEvent.Done)
                 }

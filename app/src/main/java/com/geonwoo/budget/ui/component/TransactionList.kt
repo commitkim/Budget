@@ -20,8 +20,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.mapper.TransactionWithCategoryDomain
 import com.geonwoo.budget.domain.model.TransactionType
 import com.geonwoo.budget.ui.theme.Expense
@@ -128,7 +130,7 @@ private fun DayHeader(group: DailyGroup) {
         Spacer(modifier = Modifier.weight(1f))
         if (group.income > 0) {
             Text(
-                text = "+${formatMoney(group.income)}원",
+                text = stringResource(R.string.amount_won_signed_plus, formatMoney(group.income)),
                 style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
                 color = Income
             )
@@ -136,7 +138,7 @@ private fun DayHeader(group: DailyGroup) {
         }
         if (group.expense > 0) {
             Text(
-                text = "-${formatMoney(group.expense)}원",
+                text = stringResource(R.string.amount_won_signed_minus, formatMoney(group.expense)),
                 style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
                 color = Expense
             )
@@ -175,8 +177,8 @@ fun TransactionRow(
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             val title = row.category?.name ?: when (row.transaction.type) {
-                TransactionType.TRANSFER -> "이체"
-                else -> "미분류"
+                TransactionType.TRANSFER -> stringResource(R.string.tx_transfer)
+                else -> stringResource(R.string.uncategorized)
             }
             Text(
                 text = title,

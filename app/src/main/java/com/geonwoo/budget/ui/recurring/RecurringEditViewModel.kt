@@ -3,7 +3,9 @@ package com.geonwoo.budget.ui.recurring
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.repository.AccountRepository
+import com.geonwoo.budget.ui.util.UiText
 import com.geonwoo.budget.data.repository.CategoryRepository
 import com.geonwoo.budget.data.repository.RecurringRepository
 import com.geonwoo.budget.domain.model.Account
@@ -61,7 +63,7 @@ sealed interface RecurringEditAction {
 
 sealed interface RecurringEditEvent {
     data object Done : RecurringEditEvent
-    data class Message(val text: String) : RecurringEditEvent
+    data class Message(val text: UiText) : RecurringEditEvent
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -152,13 +154,13 @@ class RecurringEditViewModel @Inject constructor(
         val s = state
         val amount = s.amountText.toLongOrNull() ?: 0L
         if (amount <= 0L) {
-            postSideEffect(RecurringEditEvent.Message("금액을 입력해 주세요"))
+            postSideEffect(RecurringEditEvent.Message(UiText.Res(R.string.rec_msg_enter_amount)))
             return
         }
         if (s.type == TransactionType.TRANSFER &&
             (s.accountId == null || s.toAccountId == null || s.accountId == s.toAccountId)
         ) {
-            postSideEffect(RecurringEditEvent.Message("이체 계좌를 확인해 주세요"))
+            postSideEffect(RecurringEditEvent.Message(UiText.Res(R.string.rec_msg_check_transfer_accounts)))
             return
         }
         val rule = RecurringRule(

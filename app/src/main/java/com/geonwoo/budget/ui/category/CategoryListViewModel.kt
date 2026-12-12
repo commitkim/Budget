@@ -2,8 +2,10 @@ package com.geonwoo.budget.ui.category
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.repository.CategoryRepository
 import com.geonwoo.budget.domain.model.Category
+import com.geonwoo.budget.ui.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
@@ -21,7 +23,7 @@ sealed interface CategoryListAction {
 }
 
 sealed interface CategoryListEvent {
-    data class Message(val text: String) : CategoryListEvent
+    data class Message(val text: UiText) : CategoryListEvent
 }
 
 @HiltViewModel
@@ -41,12 +43,12 @@ class CategoryListViewModel @Inject constructor(
         when (action) {
             is CategoryListAction.Delete -> {
                 if (action.category.isDefault) {
-                    postSideEffect(CategoryListEvent.Message("기본 카테고리는 삭제할 수 없어요"))
+                    postSideEffect(CategoryListEvent.Message(UiText.Res(R.string.cat_msg_cannot_delete_default)))
                     return@intent
                 }
                 val n = repo.delete(action.category.id)
                 if (n == 0) {
-                    postSideEffect(CategoryListEvent.Message("삭제할 수 없어요"))
+                    postSideEffect(CategoryListEvent.Message(UiText.Res(R.string.cat_msg_cannot_delete)))
                 }
             }
             is CategoryListAction.Move -> {

@@ -3,7 +3,9 @@ package com.geonwoo.budget.ui.settings
 import android.net.Uri
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.backup.BackupRepository
+import com.geonwoo.budget.ui.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
@@ -21,7 +23,7 @@ sealed interface BackupAction {
 }
 
 sealed interface BackupEvent {
-    data class ShowMessage(val message: String) : BackupEvent
+    data class ShowMessage(val message: UiText) : BackupEvent
 }
 
 @HiltViewModel
@@ -38,8 +40,15 @@ class BackupViewModel @Inject constructor(
                 val r = repo.export(action.uri)
                 reduce { state.copy(busy = false) }
                 r.fold(
-                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage("백업 완료 (거래 ${count}건)")) },
-                    onFailure = { e -> postSideEffect(BackupEvent.ShowMessage("백업 실패: ${e.message ?: "알 수 없는 오류"}")) }
+                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage(UiText.Res(R.string.backup_msg_exported, count))) },
+                    onFailure = { e ->
+                        postSideEffect(
+                            BackupEvent.ShowMessage(
+                                if (e.message != null) UiText.Res(R.string.backup_msg_backup_failed, e.message!!)
+                                else UiText.Res(R.string.backup_msg_backup_failed, "")
+                            )
+                        )
+                    }
                 )
             }
             is BackupAction.ExportCsv -> {
@@ -47,8 +56,14 @@ class BackupViewModel @Inject constructor(
                 val r = repo.exportCsv(action.uri)
                 reduce { state.copy(busy = false) }
                 r.fold(
-                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage("CSV 내보내기 완료 (거래 ${count}건)")) },
-                    onFailure = { e -> postSideEffect(BackupEvent.ShowMessage("CSV 내보내기 실패: ${e.message ?: "알 수 없는 오류"}")) }
+                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage(UiText.Res(R.string.backup_msg_csv_exported, count))) },
+                    onFailure = { e ->
+                        postSideEffect(
+                            BackupEvent.ShowMessage(
+                                UiText.Res(R.string.backup_msg_csv_failed, e.message ?: "")
+                            )
+                        )
+                    }
                 )
             }
             is BackupAction.Import -> {
@@ -56,8 +71,14 @@ class BackupViewModel @Inject constructor(
                 val r = repo.import(action.uri)
                 reduce { state.copy(busy = false) }
                 r.fold(
-                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage("복원 완료 (거래 ${count}건)")) },
-                    onFailure = { e -> postSideEffect(BackupEvent.ShowMessage("복원 실패: ${e.message ?: "알 수 없는 오류"}")) }
+                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage(UiText.Res(R.string.backup_msg_restored, count))) },
+                    onFailure = { e ->
+                        postSideEffect(
+                            BackupEvent.ShowMessage(
+                                UiText.Res(R.string.backup_msg_restore_failed, e.message ?: "")
+                            )
+                        )
+                    }
                 )
             }
         }

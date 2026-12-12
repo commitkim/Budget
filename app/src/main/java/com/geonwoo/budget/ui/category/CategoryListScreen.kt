@@ -55,6 +55,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.orbitmvi.orbit.compose.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.domain.model.Category
 import com.geonwoo.budget.domain.model.TransactionType
@@ -77,9 +79,10 @@ fun CategoryListScreen(
     val list = remember(all, tab) { all.filter { it.type == type } }
     val snackbar = remember { SnackbarHostState() }
 
+    val context = LocalContext.current
     vm.collectSideEffect { ev ->
         when (ev) {
-            is CategoryListEvent.Message -> snackbar.showSnackbar(ev.text)
+            is CategoryListEvent.Message -> snackbar.showSnackbar(ev.text.asString(context))
         }
     }
 

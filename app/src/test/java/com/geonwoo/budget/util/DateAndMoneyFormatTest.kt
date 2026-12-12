@@ -1,12 +1,27 @@
 package com.geonwoo.budget.util
 
+import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Test
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
+import java.util.Locale
 
 class DateAndMoneyFormatTest {
+
+    private lateinit var originalLocale: Locale
+
+    @Before
+    fun setUp() {
+        originalLocale = Locale.getDefault()
+    }
+
+    @After
+    fun tearDown() {
+        Locale.setDefault(originalLocale)
+    }
 
     @Test
     fun `formatYm formats year and month`() {
@@ -16,19 +31,29 @@ class DateAndMoneyFormatTest {
     }
 
     @Test
-    fun `formatMd and formatIso format dates`() {
+    fun `formatMd and formatIso format dates in Korean and English`() {
         val date = LocalDate.of(2026, 12, 5)
+        Locale.setDefault(Locale.KOREA)
         assertEquals("12월 5일", date.formatMd())
         assertEquals("12월 5일", formatMd(date))
+
+        Locale.setDefault(Locale.ENGLISH)
+        assertEquals("Dec 5", date.formatMd())
+        assertEquals("Dec 5", formatMd(date))
+
         assertEquals("2026-12-05", date.formatIso())
         assertEquals("2026-12-05", formatIso(date))
     }
 
     @Test
-    fun `dayOfWeekShortKo returns Korean short weekday`() {
+    fun `dayOfWeekShortKo returns localized short weekday`() {
         val saturday = LocalDate.of(2026, 12, 12)
+        Locale.setDefault(Locale.KOREA)
         assertEquals("토", saturday.dayOfWeekShortKo())
         assertEquals("토", dayOfWeekShortKo(saturday))
+
+        Locale.setDefault(Locale.ENGLISH)
+        assertEquals("Sat", saturday.dayOfWeekShortKo())
     }
 
     @Test

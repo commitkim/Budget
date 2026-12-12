@@ -45,10 +45,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.datastore.ThemeMode
 import com.geonwoo.budget.ui.theme.CatBlue
 import com.geonwoo.budget.ui.theme.CatCoral
@@ -75,7 +77,7 @@ fun MoreScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("더보기", fontWeight = FontWeight.SemiBold) },
+                title = { Text(stringResource(R.string.more_title), fontWeight = FontWeight.SemiBold) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent
                 )
@@ -95,7 +97,7 @@ fun MoreScreen(
 
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "자주 쓰는 관리",
+                    text = stringResource(R.string.more_section_manage),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 4.dp)
@@ -107,16 +109,16 @@ fun MoreScreen(
                     QuickTile(
                         icon = Icons.Outlined.Category,
                         accent = CatCoral,
-                        title = "카테고리",
-                        subtitle = "${ui.categoryCount}개 분류",
+                        title = stringResource(R.string.more_categories),
+                        subtitle = stringResource(R.string.more_categories_sub, ui.categoryCount),
                         onClick = onCategories,
                         modifier = Modifier.weight(1f)
                     )
                     QuickTile(
                         icon = Icons.Outlined.Savings,
                         accent = CatGreen,
-                        title = "예산 관리",
-                        subtitle = "용돈·생활비 목표",
+                        title = stringResource(R.string.more_budgets),
+                        subtitle = stringResource(R.string.more_budgets_sub),
                         onClick = onBudgets,
                         modifier = Modifier.weight(1f)
                     )
@@ -128,19 +130,19 @@ fun MoreScreen(
                     QuickTile(
                         icon = Icons.Outlined.Repeat,
                         accent = CatIndigo,
-                        title = "반복 거래",
-                        subtitle = "활성 ${ui.recurringCount}건",
+                        title = stringResource(R.string.more_recurring),
+                        subtitle = stringResource(R.string.more_recurring_sub, ui.recurringCount),
                         onClick = onRecurring,
                         modifier = Modifier.weight(1f)
                     )
                     QuickTile(
                         icon = Icons.Outlined.NotificationsActive,
                         accent = CatBlue,
-                        title = "알림 인식",
+                        title = stringResource(R.string.more_notifications),
                         subtitle = if (ui.pendingNotificationCount > 0) {
-                            "대기 ${ui.pendingNotificationCount}건"
+                            stringResource(R.string.more_notifications_pending, ui.pendingNotificationCount)
                         } else {
-                            "결제 자동 수집"
+                            stringResource(R.string.more_notifications_sub)
                         },
                         highlightBadge = ui.pendingNotificationCount > 0,
                         onClick = onNotifications,
@@ -149,24 +151,20 @@ fun MoreScreen(
                 }
             }
 
-            SectionGroup(title = "데이터 & 앱 설정") {
+            SectionGroup(title = stringResource(R.string.more_section_app)) {
                 MenuItem(
                     icon = Icons.Outlined.Backup,
                     iconTint = CatBlue,
-                    title = "백업 및 내보내기",
-                    subtitle = "JSON 전체 백업 · 엑셀용 CSV",
+                    title = stringResource(R.string.more_backup),
+                    subtitle = stringResource(R.string.more_backup_sub),
                     onClick = onBackup
                 )
                 SectionDivider()
                 MenuItem(
                     icon = Icons.Outlined.Palette,
                     iconTint = Color(settings.accentPalette.primaryHex),
-                    title = "테마 및 포인트 컬러",
-                    subtitle = when (settings.themeMode) {
-                        ThemeMode.SYSTEM -> "시스템 설정 · ${settings.accentPalette.label}"
-                        ThemeMode.LIGHT -> "라이트 모드 · ${settings.accentPalette.label}"
-                        ThemeMode.DARK -> "다크 모드 · ${settings.accentPalette.label}"
-                    },
+                    title = stringResource(R.string.more_theme),
+                    subtitle = "${stringResource(settings.themeMode.labelRes)} · ${stringResource(settings.accentPalette.labelRes)}",
                     trailing = {
                         Box(
                             modifier = Modifier
@@ -181,11 +179,11 @@ fun MoreScreen(
                 MenuItem(
                     icon = Icons.Outlined.Lock,
                     iconTint = CatIndigo,
-                    title = "앱 잠금",
-                    subtitle = "PIN 비밀번호 및 생체인증",
+                    title = stringResource(R.string.more_security),
+                    subtitle = stringResource(R.string.more_security_sub),
                     trailing = {
                         BadgePill(
-                            text = if (settings.lockEnabled) "켜짐" else "꺼짐",
+                            text = stringResource(if (settings.lockEnabled) R.string.more_lock_on else R.string.more_lock_off),
                             containerColor = if (settings.lockEnabled) {
                                 MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
                             } else {
@@ -246,31 +244,31 @@ private fun HeroSummaryCard(ui: MoreSummaryUi) {
                 }
                 Column {
                     Text(
-                        text = "내 가계부",
+                        text = stringResource(R.string.more_hero_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = "계좌 ${ui.accountCount}개 관리 중",
+                        text = stringResource(R.string.more_hero_accounts, ui.accountCount),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
             BadgePill(
-                text = ui.settings.accentPalette.label,
+                text = stringResource(ui.settings.accentPalette.labelRes),
                 containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                 contentColor = MaterialTheme.colorScheme.primary
             )
         }
         Column {
             Text(
-                text = "현재 순자산",
+                text = stringResource(R.string.more_hero_net_worth),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = "${formatMoney(ui.netWorth)}원",
+                text = stringResource(R.string.amount_won, formatMoney(ui.netWorth)),
                 style = MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface

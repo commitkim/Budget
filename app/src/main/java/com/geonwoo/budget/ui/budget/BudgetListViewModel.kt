@@ -2,6 +2,7 @@ package com.geonwoo.budget.ui.budget
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.repository.AccountRepository
 import com.geonwoo.budget.data.repository.BudgetRepository
 import com.geonwoo.budget.data.repository.CategoryRepository
@@ -12,6 +13,7 @@ import com.geonwoo.budget.domain.model.LedgerScope
 import com.geonwoo.budget.domain.model.TransactionType
 import com.geonwoo.budget.domain.state.LedgerFilter
 import com.geonwoo.budget.domain.state.LedgerScopeSelection
+import com.geonwoo.budget.ui.util.UiText
 import com.geonwoo.budget.util.range
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -47,7 +49,7 @@ sealed interface BudgetListAction {
 }
 
 sealed interface BudgetListEvent {
-    data class ShowMessage(val message: String) : BudgetListEvent
+    data class ShowMessage(val message: UiText) : BudgetListEvent
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -145,7 +147,8 @@ class BudgetListViewModel @Inject constructor(
                 )
                 postSideEffect(
                     BudgetListEvent.ShowMessage(
-                        if (count > 0) "지난달 예산 ${count}건을 가져왔어요" else "가져올 지난달 예산이 없어요"
+                        if (count > 0) UiText.Res(R.string.budget_msg_copied, count)
+                        else UiText.Res(R.string.budget_msg_nothing_to_copy)
                     )
                 )
             }

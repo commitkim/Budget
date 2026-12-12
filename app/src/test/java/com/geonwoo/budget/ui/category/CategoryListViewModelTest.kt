@@ -1,9 +1,11 @@
 package com.geonwoo.budget.ui.category
 
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.local.entity.CategoryEntity
 import com.geonwoo.budget.data.repository.CategoryRepository
 import com.geonwoo.budget.domain.model.TransactionType
 import com.geonwoo.budget.testutil.FakeCategoryDao
+import com.geonwoo.budget.ui.util.UiText
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -29,7 +31,7 @@ class CategoryListViewModelTest {
             assertEquals(2, loaded.categories.size)
 
             containerHost.onAction(CategoryListAction.Delete(loaded.categories[0]))
-            expectSideEffect(CategoryListEvent.Message("기본 카테고리는 삭제할 수 없어요"))
+            expectSideEffect(CategoryListEvent.Message(UiText.Res(R.string.cat_msg_cannot_delete_default)))
 
             containerHost.onAction(CategoryListAction.Delete(loaded.categories[1]))
             val afterDelete = awaitInternalState()

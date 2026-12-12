@@ -1,5 +1,6 @@
 package com.geonwoo.budget.ui.settings
 
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,8 +17,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.filled.Check
@@ -33,12 +36,16 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.os.LocaleListCompat
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.datastore.AccentPalette
 import com.geonwoo.budget.data.datastore.ThemeMode
 import org.orbitmvi.orbit.compose.collectAsState
@@ -53,15 +60,20 @@ fun ThemeScreen(
     val mode = state.themeMode
     val accent = state.accentPalette
 
+    val currentLangTag = remember {
+        val locales = AppCompatDelegate.getApplicationLocales()
+        if (locales.isEmpty) "" else locales[0]?.language.orEmpty()
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("테마") },
+                title = { Text(stringResource(R.string.theme_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "뒤로"
+                            contentDescription = stringResource(R.string.back)
                         )
                     }
                 },
@@ -76,28 +88,29 @@ fun ThemeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .verticalScroll(rememberScrollState())
         ) {
             Text(
-                text = "화면 모드",
+                text = stringResource(R.string.theme_mode_label),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
             )
             ThemeOption(
-                label = "시스템 설정에 따름",
-                description = "기기 설정의 다크 모드를 따라갑니다",
+                label = stringResource(R.string.theme_system),
+                description = stringResource(R.string.theme_system_desc),
                 selected = mode == ThemeMode.SYSTEM,
                 onClick = { vm.onAction(ThemeAction.SetMode(ThemeMode.SYSTEM)) }
             )
             ThemeOption(
-                label = "라이트 모드",
-                description = "항상 밝은 테마",
+                label = stringResource(R.string.theme_light),
+                description = stringResource(R.string.theme_light_desc),
                 selected = mode == ThemeMode.LIGHT,
                 onClick = { vm.onAction(ThemeAction.SetMode(ThemeMode.LIGHT)) }
             )
             ThemeOption(
-                label = "다크 모드",
-                description = "항상 어두운 테마",
+                label = stringResource(R.string.theme_dark),
+                description = stringResource(R.string.theme_dark_desc),
                 selected = mode == ThemeMode.DARK,
                 onClick = { vm.onAction(ThemeAction.SetMode(ThemeMode.DARK)) }
             )
@@ -108,7 +121,7 @@ fun ThemeScreen(
             )
 
             Text(
-                text = "포인트 컬러",
+                text = stringResource(R.string.theme_palette_label),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
@@ -158,7 +171,71 @@ fun ThemeScreen(
                             }
                         }
                         Text(
-                            text = item.label,
+                            text = stringResource(item.labelRes),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+            }
+
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+                color = MaterialTheme.colorScheme.outlineVariant
+            )
+
+            Text(
+                text = stringResource(R.string.theme_language_label),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+            )
+
+            val languages = listOf(
+                "" to R.string.lang_system,
+                "ko" to R.string.lang_ko,
+                "en" to R.string.lang_en,
+            )
+            FlowRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                languages.forEach { (tag, labelRes) ->
+                    val selected = currentLangTag == tag
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(
+                                if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+                                else MaterialTheme.colorScheme.surfaceVariant
+                            )
+                            .border(
+                                width = if (selected) 1.5.dp else 1.dp,
+                                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                shape = RoundedCornerShape(14.dp)
+                            )
+                            .clickable {
+                                val locales = if (tag.isEmpty()) LocaleListCompat.getEmptyLocaleList()
+                                else LocaleListCompat.forLanguageTags(tag)
+                                AppCompatDelegate.setApplicationLocales(locales)
+                            }
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        if (selected) {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                        Text(
+                            text = stringResource(labelRes),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )

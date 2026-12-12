@@ -53,6 +53,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.geonwoo.budget.data.notification.PendingNotificationTx
 import org.orbitmvi.orbit.compose.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.domain.model.TransactionType
 import com.geonwoo.budget.ui.theme.Expense
@@ -82,9 +84,10 @@ fun NotificationInboxScreen(
         onDispose { lifecycle.removeObserver(obs) }
     }
 
+    val context = LocalContext.current
     vm.collectSideEffect { event ->
         when (event) {
-            is NotificationInboxEvent.ShowMessage -> snackbar.showSnackbar(event.message)
+            is NotificationInboxEvent.ShowMessage -> snackbar.showSnackbar(event.message.asString(context))
         }
     }
 

@@ -2,8 +2,10 @@ package com.geonwoo.budget.ui.lock
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.datastore.AppSettingsStore
 import com.geonwoo.budget.data.security.PinHasher
+import com.geonwoo.budget.ui.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
@@ -31,7 +33,7 @@ sealed interface SecurityAction {
 }
 
 sealed interface SecurityEvent {
-    data class ShowMessage(val message: String) : SecurityEvent
+    data class ShowMessage(val message: UiText) : SecurityEvent
 }
 
 @HiltViewModel
@@ -69,14 +71,14 @@ class SecurityViewModel @Inject constructor(
                         }
                         SetupStep.CONFIRM -> {
                             if (nextPin != firstPin) {
-                                postSideEffect(SecurityEvent.ShowMessage("비밀번호가 일치하지 않아요"))
+                                postSideEffect(SecurityEvent.ShowMessage(UiText.Res(R.string.security_msg_pin_mismatch)))
                                 firstPin = null
                                 reduce { state.copy(pin = "", step = SetupStep.ENTER_NEW) }
                             } else {
                                 val salt = PinHasher.newSalt()
                                 val hash = PinHasher.hash(nextPin, salt)
                                 store.setPin(hash, PinHasher.encodeSalt(salt))
-                                postSideEffect(SecurityEvent.ShowMessage("비밀번호가 설정되었어요"))
+                                postSideEffect(SecurityEvent.ShowMessage(UiText.Res(R.string.security_msg_pin_set)))
                                 firstPin = null
                                 reduce { state.copy(pin = "", step = SetupStep.ENTER_NEW) }
                             }
@@ -95,7 +97,7 @@ class SecurityViewModel @Inject constructor(
             }
             SecurityAction.Disable -> {
                 store.clearPin()
-                postSideEffect(SecurityEvent.ShowMessage("잠금이 해제되었어요"))
+                postSideEffect(SecurityEvent.ShowMessage(UiText.Res(R.string.security_msg_lock_disabled)))
             }
         }
     }

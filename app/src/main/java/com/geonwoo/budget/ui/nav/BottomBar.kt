@@ -1,6 +1,9 @@
 package com.geonwoo.budget.ui.nav
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.ui.res.stringResource
+import com.geonwoo.budget.R
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -49,15 +52,15 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 
 enum class BottomTab(
     val route: String,
-    val label: String,
+    @StringRes val labelRes: Int,
     val icon: ImageVector,
     val selectedIcon: ImageVector
 ) {
-    CALENDAR(Routes.CALENDAR, "캘린더", Icons.Outlined.CalendarMonth, Icons.Rounded.CalendarMonth),
-    HOME(Routes.HOME, "거래", Icons.AutoMirrored.Outlined.ReceiptLong, Icons.AutoMirrored.Rounded.ReceiptLong),
-    STATS(Routes.STATS, "통계", Icons.Outlined.BarChart, Icons.Rounded.BarChart),
-    ACCOUNTS(Routes.ACCOUNTS, "자산", Icons.Outlined.AccountBalanceWallet, Icons.Rounded.AccountBalanceWallet),
-    MORE(Routes.MORE, "더보기", Icons.Outlined.MoreHoriz, Icons.Rounded.MoreHoriz)
+    CALENDAR(Routes.CALENDAR, R.string.nav_calendar, Icons.Outlined.CalendarMonth, Icons.Rounded.CalendarMonth),
+    HOME(Routes.HOME, R.string.nav_home, Icons.AutoMirrored.Outlined.ReceiptLong, Icons.AutoMirrored.Rounded.ReceiptLong),
+    STATS(Routes.STATS, R.string.nav_stats, Icons.Outlined.BarChart, Icons.Rounded.BarChart),
+    ACCOUNTS(Routes.ACCOUNTS, R.string.nav_accounts, Icons.Outlined.AccountBalanceWallet, Icons.Rounded.AccountBalanceWallet),
+    MORE(Routes.MORE, R.string.nav_more, Icons.Outlined.MoreHoriz, Icons.Rounded.MoreHoriz)
 }
 
 @Composable
@@ -120,15 +123,16 @@ fun AppBottomBar(navController: NavController) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
+                    val label = stringResource(tab.labelRes)
                     Icon(
                         imageVector = if (selected) tab.selectedIcon else tab.icon,
-                        contentDescription = tab.label,
+                        contentDescription = label,
                         modifier = Modifier.size(22.dp),
                         tint = contentColor
                     )
                     Spacer(modifier = Modifier.height(3.dp))
                     Text(
-                        text = tab.label,
+                        text = label,
                         fontSize = 11.sp,
                         lineHeight = 13.sp,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,

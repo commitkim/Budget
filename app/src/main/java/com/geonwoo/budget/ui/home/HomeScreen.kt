@@ -36,9 +36,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.geonwoo.budget.R
+import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectAsState
 import com.geonwoo.budget.domain.state.LedgerFilter
 import com.geonwoo.budget.ui.component.AppFab
@@ -73,13 +76,13 @@ fun HomeScreen(
                 onClickMonth = { showDatePicker = true },
                 actions = {
                     IconButton(onClick = onSearch) {
-                        Icon(Icons.Filled.Search, contentDescription = "검색")
+                        Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.home_search_cd))
                     }
                 },
             )
         },
         floatingActionButton = {
-            AppFab(onClick = onAdd, contentDescription = "새 내역")
+            AppFab(onClick = onAdd, contentDescription = stringResource(R.string.tx_add_title))
         },
     ) { padding ->
         Box(
@@ -164,12 +167,12 @@ private fun LivingPaceCard(pace: LivingPaceInfo) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "이번 주 생활비 지출",
+                text = stringResource(R.string.home_living_pace_week),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "${formatMoney(pace.weekSpent)}원",
+                text = stringResource(R.string.amount_won, formatMoney(pace.weekSpent)),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = Expense,
@@ -189,16 +192,21 @@ private fun LivingPaceCard(pace: LivingPaceInfo) {
             )
             Text(
                 text = if (remaining < 0L) {
-                    "생활비 예산 ${formatMoney(-remaining)}원 초과"
+                    stringResource(R.string.home_living_pace_over, formatMoney(-remaining))
                 } else {
-                    "남은 ${pace.remainingDays}일 · 하루 권장 ${formatMoney(pace.dailyRecommended ?: 0L)}원 (잔여 ${formatMoney(remaining)}원)"
+                    stringResource(
+                        R.string.home_living_pace_daily_detail,
+                        pace.remainingDays,
+                        formatMoney(pace.dailyRecommended ?: 0L),
+                        formatMoney(remaining)
+                    )
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = if (remaining < 0L) Expense else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         } else {
             Text(
-                text = "생활비 예산을 설정하면 하루 권장 지출을 계산해 드려요",
+                text = stringResource(R.string.home_living_pace_no_budget),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -215,7 +223,7 @@ private fun EmptyTransactions() {
         contentAlignment = Alignment.TopCenter,
     ) {
         Text(
-            text = "이번 달 내역이 없어요",
+            text = stringResource(R.string.home_empty),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -256,13 +264,13 @@ private fun ReminderRow(
                 )
                 Column {
                     Text(
-                        text = item.title,
+                        text = item.title.asString(),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = item.subtitle,
+                        text = item.subtitle.asString(),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

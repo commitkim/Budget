@@ -1,12 +1,14 @@
 package com.geonwoo.budget.ui.account
 
 import androidx.lifecycle.SavedStateHandle
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.repository.AccountRepository
 import com.geonwoo.budget.domain.model.AccountType
 import com.geonwoo.budget.domain.model.LedgerScope
 import com.geonwoo.budget.domain.state.LedgerFilter
 import com.geonwoo.budget.domain.state.LedgerScopeSelection
 import com.geonwoo.budget.testutil.FakeAccountDao
+import com.geonwoo.budget.ui.util.UiText
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -27,7 +29,7 @@ class AccountEditViewModelTest {
         vm.testWithInternalState(this) {
             assertEquals(LedgerScope.LIVING, containerHost.container.stateFlow.value.ledgerScope)
             containerHost.onAction(AccountEditAction.Save)
-            expectSideEffect(AccountEditEvent.Message("이름을 입력해 주세요"))
+            expectSideEffect(AccountEditEvent.Message(UiText.Res(R.string.acc_msg_enter_name)))
         }
         assertEquals(0, dao.count())
     }

@@ -31,10 +31,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.geonwoo.budget.R
 import org.orbitmvi.orbit.compose.collectAsState
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.data.security.BiometricAuthHelper
@@ -66,12 +68,17 @@ fun LockScreen(
         }
     }
 
+    val bioTitle = stringResource(R.string.lock_biometric_title)
+    val bioSubtitle = stringResource(R.string.lock_biometric_subtitle)
+    val bioNegative = stringResource(R.string.lock_use_pin)
+
     LaunchedEffect(sessionKey, biometricEnabled, biometricAvailable) {
         if (biometricEnabled && biometricAvailable && activity != null) {
             BiometricAuthHelper.authenticate(
                 activity = activity,
-                title = "잠금 해제",
-                subtitle = "지문으로 잠금을 풀어주세요",
+                title = bioTitle,
+                subtitle = bioSubtitle,
+                negativeText = bioNegative,
                 onSuccess = { vm.onAction(LockAction.UnlockedByBiometric) }
             )
         }
@@ -88,7 +95,7 @@ fun LockScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = if (error) "비밀번호가 일치하지 않아요" else "비밀번호 입력",
+            text = stringResource(if (error) R.string.lock_wrong_pin else R.string.lock_enter_pin),
             style = MaterialTheme.typography.titleMedium,
             color = if (error) Expense else MaterialTheme.colorScheme.onSurface
         )
@@ -118,15 +125,16 @@ fun LockScreen(
                 onClick = {
                     BiometricAuthHelper.authenticate(
                         activity = activity,
-                        title = "잠금 해제",
-                        subtitle = "지문으로 잠금을 풀어주세요",
+                        title = bioTitle,
+                        subtitle = bioSubtitle,
+                        negativeText = bioNegative,
                         onSuccess = { vm.onAction(LockAction.UnlockedByBiometric) }
                     )
                 }
             ) {
                 Icon(
                     imageVector = Icons.Filled.Fingerprint,
-                    contentDescription = "지문으로 잠금 해제",
+                    contentDescription = bioTitle,
                     modifier = Modifier.size(36.dp),
                     tint = MaterialTheme.colorScheme.primary
                 )

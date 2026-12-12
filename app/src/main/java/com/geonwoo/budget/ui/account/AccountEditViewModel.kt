@@ -4,11 +4,13 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.repository.AccountRepository
 import com.geonwoo.budget.domain.model.Account
 import com.geonwoo.budget.domain.model.AccountType
 import com.geonwoo.budget.domain.model.LedgerScope
 import com.geonwoo.budget.domain.state.LedgerScopeSelection
+import com.geonwoo.budget.ui.util.UiText
 import com.geonwoo.budget.ui.component.iconKeys
 import com.geonwoo.budget.ui.theme.CategoryPalette
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -50,7 +52,7 @@ sealed interface AccountEditAction {
 
 sealed interface AccountEditEvent {
     data object Done : AccountEditEvent
-    data class Message(val text: String) : AccountEditEvent
+    data class Message(val text: UiText) : AccountEditEvent
 }
 
 @HiltViewModel
@@ -127,7 +129,7 @@ class AccountEditViewModel @Inject constructor(
     private suspend fun org.orbitmvi.orbit.syntax.Syntax<AccountEditUiState, AccountEditEvent>.save() {
         val s = state
         if (s.name.isBlank()) {
-            postSideEffect(AccountEditEvent.Message("이름을 입력해 주세요"))
+            postSideEffect(AccountEditEvent.Message(UiText.Res(R.string.acc_msg_enter_name)))
             return
         }
         val balance = s.initialBalanceText.toLongOrNull() ?: 0L

@@ -36,6 +36,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.orbitmvi.orbit.compose.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.geonwoo.budget.R
+import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectSideEffect
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,9 +52,10 @@ fun BackupScreen(
     val busy = state.busy
     val snackbar = remember { SnackbarHostState() }
 
+    val context = LocalContext.current
     vm.collectSideEffect { event ->
         when (event) {
-            is BackupEvent.ShowMessage -> snackbar.showSnackbar(event.message)
+            is BackupEvent.ShowMessage -> snackbar.showSnackbar(event.message.asString(context))
         }
     }
 
@@ -81,12 +86,12 @@ fun BackupScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("백업/복원") },
+                title = { Text(stringResource(R.string.backup_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "뒤로"
+                            contentDescription = stringResource(R.string.back)
                         )
                     }
                 },
@@ -106,7 +111,7 @@ fun BackupScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                text = "전체 데이터를 JSON 파일로 저장하거나 복원합니다.\n복원하면 현재 데이터가 모두 덮어써집니다.",
+                text = stringResource(R.string.backup_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -117,7 +122,7 @@ fun BackupScreen(
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !busy
             ) {
-                Text("백업 (JSON)")
+                Text(stringResource(R.string.backup_export_json))
             }
             OutlinedButton(
                 onClick = {
@@ -127,7 +132,7 @@ fun BackupScreen(
                 enabled = !busy
             ) {
                 Text(
-                    text = "엑셀용 내보내기 (CSV)",
+                    text = stringResource(R.string.backup_export_csv),
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -139,7 +144,7 @@ fun BackupScreen(
                 enabled = !busy
             ) {
                 Text(
-                    text = "복원",
+                    text = stringResource(R.string.backup_restore),
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }

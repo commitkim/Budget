@@ -1,6 +1,7 @@
 package com.geonwoo.budget.ui.budget
 
 import androidx.lifecycle.SavedStateHandle
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.repository.BudgetRepository
 import com.geonwoo.budget.data.repository.CategoryRepository
 import com.geonwoo.budget.domain.model.LedgerScope
@@ -8,6 +9,7 @@ import com.geonwoo.budget.domain.state.LedgerScopeSelection
 import com.geonwoo.budget.testutil.FakeBudgetDao
 import com.geonwoo.budget.testutil.FakeCategoryDao
 import com.geonwoo.budget.testutil.fakeContext
+import com.geonwoo.budget.ui.util.UiText
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -28,7 +30,7 @@ class BudgetEditViewModelTest {
 
         vm.testWithInternalState(this) {
             containerHost.onAction(BudgetEditAction.Save)
-            expectSideEffect(BudgetEditEvent.Message("금액을 입력해 주세요"))
+            expectSideEffect(BudgetEditEvent.Message(UiText.Res(R.string.budget_msg_enter_amount)))
         }
     }
 

@@ -47,6 +47,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.orbitmvi.orbit.compose.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.domain.model.Category
 import com.geonwoo.budget.domain.model.LedgerScope
@@ -62,10 +64,11 @@ fun BudgetEditScreen(
     val cats = ui.categories
     val snackbar = remember { SnackbarHostState() }
 
+    val context = LocalContext.current
     vm.collectSideEffect { ev ->
         when (ev) {
             BudgetEditEvent.Done -> onDone()
-            is BudgetEditEvent.Message -> snackbar.showSnackbar(ev.text)
+            is BudgetEditEvent.Message -> snackbar.showSnackbar(ev.text.asString(context))
         }
     }
 

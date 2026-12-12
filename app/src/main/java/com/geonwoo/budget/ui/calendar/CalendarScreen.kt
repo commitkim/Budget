@@ -69,6 +69,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.orbitmvi.orbit.compose.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.data.repository.AccountWithBalance
 import com.geonwoo.budget.ui.component.DailyTransactionCard
@@ -104,9 +106,10 @@ fun CalendarScreen(
     val snackbar = remember { SnackbarHostState() }
     val baseMonth = remember { YearMonth.now() }
 
+    val context = LocalContext.current
     vm.collectSideEffect { event ->
         when (event) {
-            is CalendarEvent.ShowMessage -> snackbar.showSnackbar(event.message)
+            is CalendarEvent.ShowMessage -> snackbar.showSnackbar(event.message.asString(context))
         }
     }
 

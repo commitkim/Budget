@@ -9,12 +9,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.geonwoo.budget.R
 
 @Composable
 fun AppFab(
     onClick: () -> Unit,
-    contentDescription: String = "추가",
+    contentDescription: String? = null,
 ) {
     FloatingActionButton(
         onClick = onClick,
@@ -26,6 +28,6 @@ fun AppFab(
             pressedElevation = 6.dp,
         ),
     ) {
-        Icon(Icons.Filled.Add, contentDescription = contentDescription)
+        Icon(Icons.Filled.Add, contentDescription = contentDescription ?: stringResource(R.string.add))
     }
 }

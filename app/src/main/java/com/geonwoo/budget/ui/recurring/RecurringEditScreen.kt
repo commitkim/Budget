@@ -56,6 +56,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.orbitmvi.orbit.compose.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.domain.model.Account
 import com.geonwoo.budget.domain.model.Category
@@ -77,10 +79,11 @@ fun RecurringEditScreen(
     val accs = ui.accounts
     val snackbar = remember { SnackbarHostState() }
 
+    val context = LocalContext.current
     vm.collectSideEffect { ev ->
         when (ev) {
             RecurringEditEvent.Done -> onDone()
-            is RecurringEditEvent.Message -> snackbar.showSnackbar(ev.text)
+            is RecurringEditEvent.Message -> snackbar.showSnackbar(ev.text.asString(context))
         }
     }
 

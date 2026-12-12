@@ -2,7 +2,9 @@ package com.geonwoo.budget.ui.home
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.mapper.TransactionWithCategoryDomain
+import com.geonwoo.budget.ui.util.UiText
 import com.geonwoo.budget.data.repository.AccountRepository
 import com.geonwoo.budget.data.repository.BudgetRepository
 import com.geonwoo.budget.data.repository.RecurringRepository
@@ -39,8 +41,8 @@ data class LivingPaceInfo(
 
 data class UpcomingReminder(
     val id: String,
-    val title: String,
-    val subtitle: String,
+    val title: UiText,
+    val subtitle: UiText,
     val daysUntil: Int,
     val accountId: Long? = null,
 )
@@ -162,8 +164,8 @@ class HomeViewModel @Inject constructor(
                                     add(
                                         UpcomingReminder(
                                             id = "card_${a.id}",
-                                            title = "${a.name} 결제일",
-                                            subtitle = "청구 예정 ${formatMoney(-awb.balance)}원",
+                                            title = UiText.Res(R.string.home_card_billing_title, a.name),
+                                            subtitle = UiText.Res(R.string.home_card_billing_subtitle, formatMoney(-awb.balance)),
                                             daysUntil = days,
                                             accountId = a.id,
                                         )
@@ -177,8 +179,8 @@ class HomeViewModel @Inject constructor(
                             add(
                                 UpcomingReminder(
                                     id = "rule_${rule.id}",
-                                    title = rule.memo.ifBlank { "반복 거래" },
-                                    subtitle = "${formatMoney(rule.amount)}원 예정",
+                                    title = if (rule.memo.isBlank()) UiText.Res(R.string.home_recurring_default_title) else UiText.Plain(rule.memo),
+                                    subtitle = UiText.Res(R.string.home_recurring_subtitle, formatMoney(rule.amount)),
                                     daysUntil = days,
                                     accountId = null,
                                 )

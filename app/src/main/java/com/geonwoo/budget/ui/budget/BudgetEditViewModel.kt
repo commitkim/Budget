@@ -3,12 +3,14 @@ package com.geonwoo.budget.ui.budget
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.repository.BudgetRepository
 import com.geonwoo.budget.data.repository.CategoryRepository
 import com.geonwoo.budget.domain.model.Category
 import com.geonwoo.budget.domain.model.LedgerScope
 import com.geonwoo.budget.domain.model.TransactionType
 import com.geonwoo.budget.domain.state.LedgerScopeSelection
+import com.geonwoo.budget.ui.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
@@ -39,7 +41,7 @@ sealed interface BudgetEditAction {
 
 sealed interface BudgetEditEvent {
     data object Done : BudgetEditEvent
-    data class Message(val text: String) : BudgetEditEvent
+    data class Message(val text: UiText) : BudgetEditEvent
 }
 
 @HiltViewModel
@@ -103,7 +105,7 @@ class BudgetEditViewModel @Inject constructor(
                 val s = state
                 val amount = s.amountText.toLongOrNull() ?: 0L
                 if (amount <= 0L) {
-                    postSideEffect(BudgetEditEvent.Message("금액을 입력해 주세요"))
+                    postSideEffect(BudgetEditEvent.Message(UiText.Res(R.string.budget_msg_enter_amount)))
                     return@intent
                 }
                 val ym = if (s.applyAll) "ALL" else s.yearMonth

@@ -3,7 +3,10 @@ package com.geonwoo.budget.ui.account
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.mapper.TransactionWithCategoryDomain
+import com.geonwoo.budget.ui.util.UiText
+import com.geonwoo.budget.util.formatMoney
 import com.geonwoo.budget.data.repository.AccountRepository
 import com.geonwoo.budget.data.repository.TransactionRepository
 import com.geonwoo.budget.domain.model.Account
@@ -41,7 +44,7 @@ sealed interface AccountDetailAction {
 }
 
 sealed interface AccountDetailEvent {
-    data class ShowMessage(val message: String) : AccountDetailEvent
+    data class ShowMessage(val message: UiText) : AccountDetailEvent
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -109,7 +112,7 @@ class AccountDetailViewModel @Inject constructor(
                 val fromId = card.linkedAccountId?.takeIf { id -> active.any { it.id == id } }
                     ?: active.firstOrNull { it.type != AccountType.CARD && it.id != card.id }?.id
                 if (fromId == null) {
-                    postSideEffect(AccountDetailEvent.ShowMessage("출금할 통장/현금 계좌를 찾을 수 없어요"))
+                    postSideEffect(AccountDetailEvent.ShowMessage(UiText.Res(R.string.acc_msg_no_bank_for_card)))
                     return@intent
                 }
                 txRepo.addTransfer(
@@ -119,7 +122,7 @@ class AccountDetailViewModel @Inject constructor(
                     date = LocalDate.now(),
                     memo = "${card.name} 카드대금 결제"
                 )
-                postSideEffect(AccountDetailEvent.ShowMessage("카드값 ${amount}원을 정산했어요"))
+                postSideEffect(AccountDetailEvent.ShowMessage(UiText.Res(R.string.acc_msg_card_settled, formatMoney(amount))))
             }
         }
     }

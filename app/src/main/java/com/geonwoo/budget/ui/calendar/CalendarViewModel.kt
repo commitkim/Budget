@@ -2,7 +2,11 @@ package com.geonwoo.budget.ui.calendar
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.datastore.AppSettingsStore
+import com.geonwoo.budget.ui.util.UiText
+import com.geonwoo.budget.util.formatMd
+import com.geonwoo.budget.util.formatMoney
 import com.geonwoo.budget.data.mapper.TransactionWithCategoryDomain
 import com.geonwoo.budget.data.repository.AccountRepository
 import com.geonwoo.budget.data.repository.AccountWithBalance
@@ -59,7 +63,7 @@ sealed interface CalendarAction {
 }
 
 sealed interface CalendarEvent {
-    data class ShowMessage(val message: String) : CalendarEvent
+    data class ShowMessage(val message: UiText) : CalendarEvent
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -206,7 +210,7 @@ class CalendarViewModel @Inject constructor(
                 } else {
                     settingsStore.setLastVerifiedDate(filter.toScopeOrDefault(), action.date.toEpochDay())
                 }
-                postSideEffect(CalendarEvent.ShowMessage("${action.date.monthValue}월 ${action.date.dayOfMonth}일까지 잔액 확인 완료"))
+                postSideEffect(CalendarEvent.ShowMessage(UiText.Res(R.string.cal_msg_verified_until, action.date.formatMd())))
             }
             is CalendarAction.ReconcileWithActual -> {
                 val currentAccBalance = state.accountBalancesAtSelectedDate
@@ -240,8 +244,8 @@ class CalendarViewModel @Inject constructor(
                 }
                 postSideEffect(
                     CalendarEvent.ShowMessage(
-                        if (diff == 0L) "${action.date.monthValue}월 ${action.date.dayOfMonth}일까지 잔액 확인 완료"
-                        else "차액 ${diff}원 보정 및 확인 완료"
+                        if (diff == 0L) UiText.Res(R.string.cal_msg_verified_until, action.date.formatMd())
+                        else UiText.Res(R.string.cal_msg_adjusted_and_verified, formatMoney(diff))
                     )
                 )
             }

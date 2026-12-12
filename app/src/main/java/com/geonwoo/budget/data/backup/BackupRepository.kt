@@ -3,6 +3,7 @@ package com.geonwoo.budget.data.backup
 import android.content.Context
 import android.net.Uri
 import androidx.room.withTransaction
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.local.BudgetDatabase
 import com.geonwoo.budget.data.local.entity.AccountEntity
 import com.geonwoo.budget.data.local.entity.BudgetEntity
@@ -53,7 +54,7 @@ class BackupRepository @Inject constructor(
             }
 
             val out = context.contentResolver.openOutputStream(uri, "wt")
-                ?: error("출력 스트림을 열 수 없어요")
+                ?: error(context.getString(R.string.backup_err_open_out))
             out.use {
                 it.write(root.toString(2).toByteArray(Charsets.UTF_8))
             }
@@ -65,7 +66,7 @@ class BackupRepository @Inject constructor(
         runCatching {
             val text = context.contentResolver.openInputStream(uri)?.use {
                 it.readBytes().toString(Charsets.UTF_8)
-            } ?: error("입력 스트림을 열 수 없어요")
+            } ?: error(context.getString(R.string.backup_err_open_in))
 
             val root = JSONObject(text)
             db.withTransaction {
@@ -255,18 +256,18 @@ class BackupRepository @Inject constructor(
 
             val sb = StringBuilder()
             sb.append('\uFEFF')
-            sb.appendLine("날짜,유형,카테고리,계좌,입금계좌,금액,메모")
+            sb.appendLine(context.getString(R.string.backup_csv_header))
             for (t in transactions) {
-                val typeKo = when (t.type) {
-                    TransactionType.EXPENSE -> "지출"
-                    TransactionType.INCOME -> "수입"
-                    TransactionType.TRANSFER -> "이체"
+                val typeLabel = when (t.type) {
+                    TransactionType.EXPENSE -> context.getString(R.string.tx_expense)
+                    TransactionType.INCOME -> context.getString(R.string.tx_income)
+                    TransactionType.TRANSFER -> context.getString(R.string.tx_transfer)
                 }
                 val catName = t.categoryId?.let { categories[it]?.name } ?: ""
                 val accName = t.accountId?.let { accounts[it]?.name } ?: ""
                 val toAccName = t.toAccountId?.let { accounts[it]?.name } ?: ""
                 sb.append(t.date.toString()).append(',')
-                    .append(typeKo).append(',')
+                    .append(typeLabel).append(',')
                     .append(csvEscape(catName)).append(',')
                     .append(csvEscape(accName)).append(',')
                     .append(csvEscape(toAccName)).append(',')
@@ -276,7 +277,7 @@ class BackupRepository @Inject constructor(
             }
 
             val out = context.contentResolver.openOutputStream(uri, "wt")
-                ?: error("출력 스트림을 열 수 없어요")
+                ?: error(context.getString(R.string.backup_err_open_out))
             out.use {
                 it.write(sb.toString().toByteArray(Charsets.UTF_8))
             }

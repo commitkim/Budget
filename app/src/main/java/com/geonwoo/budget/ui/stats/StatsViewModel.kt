@@ -1,7 +1,10 @@
 package com.geonwoo.budget.ui.stats
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
+import com.geonwoo.budget.R
+import com.geonwoo.budget.ui.util.UiText
 import com.geonwoo.budget.data.local.dao.CategoryTotal
 import com.geonwoo.budget.data.repository.AccountRepository
 import com.geonwoo.budget.data.repository.TransactionRepository
@@ -26,10 +29,10 @@ import java.time.format.TextStyle
 import java.util.Locale
 import javax.inject.Inject
 
-enum class StatsTab(val label: String) {
-    EXPENSE("지출"),
-    INCOME("수입"),
-    ASSET("자산"),
+enum class StatsTab(val label: String, @StringRes val labelRes: Int) {
+    EXPENSE("지출", R.string.stats_tab_expense),
+    INCOME("수입", R.string.stats_tab_income),
+    ASSET("자산", R.string.stats_tab_asset),
 }
 
 data class MonthlyBalance(
@@ -84,7 +87,7 @@ data class StatsUiState(
     val monthlyIncome: Long = 0L,
     val monthlyExpense: Long = 0L,
     val noSpendDays: Int = 0,
-    val topSpendDayLabel: String? = null,
+    val topSpendDayLabel: UiText? = null,
     val cumulativePacing: List<DailyCumulativePoint> = emptyList(),
     val pacingCompareDay: Int = 0,
     val pacingDeltaFromPrev: Long = 0L,
@@ -192,9 +195,9 @@ class StatsViewModel @Inject constructor(
                     .mapValues { (_, list) -> list.sumOf { it.transaction.amount } }
                     .maxByOrNull { it.value }
                 val topSpendDayLabel = if (topDayEntry != null && monthlyExpense > 0L) {
-                    val dayKo = topDayEntry.key.getDisplayName(TextStyle.SHORT, Locale.KOREA)
+                    val dayName = topDayEntry.key.getDisplayName(TextStyle.SHORT, Locale.getDefault())
                     val pct = ((topDayEntry.value * 100.0) / monthlyExpense).toInt()
-                    "${dayKo}요일 지출 비중 ${pct}%"
+                    UiText.Res(R.string.stats_top_weekday, dayName, pct)
                 } else {
                     null
                 }

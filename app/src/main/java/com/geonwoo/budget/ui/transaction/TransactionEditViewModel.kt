@@ -5,7 +5,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.geonwoo.budget.data.datastore.AccentPalette
 import com.geonwoo.budget.data.datastore.AppSettings
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.datastore.AppSettingsStore
+import com.geonwoo.budget.ui.util.UiText
 import com.geonwoo.budget.data.datastore.ThemeMode
 import com.geonwoo.budget.data.repository.AccountRepository
 import com.geonwoo.budget.data.repository.CategoryRepository
@@ -76,7 +78,7 @@ sealed interface TxEditAction {
 
 sealed interface TxEditEvent {
     data object Done : TxEditEvent
-    data class Message(val text: String) : TxEditEvent
+    data class Message(val text: UiText) : TxEditEvent
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -388,7 +390,7 @@ class TransactionEditViewModel @Inject constructor(
             val from = s.accountId ?: return
             val to = s.toAccountId ?: return
             if (from == to) {
-                postSideEffect(TxEditEvent.Message("같은 계좌끼리는 이체할 수 없어요"))
+                postSideEffect(TxEditEvent.Message(UiText.Res(R.string.tx_msg_same_transfer_accounts)))
                 return
             }
             if (s.editingId == null) {

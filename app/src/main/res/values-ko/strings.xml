@@ -1,0 +1,290 @@
+<resources>
+    <string name="app_name">가계부</string>
+
+    <!-- Common -->
+    <string name="back">뒤로</string>
+    <string name="save">저장</string>
+    <string name="delete">삭제</string>
+    <string name="cancel">취소</string>
+    <string name="confirm">확인</string>
+    <string name="add">추가</string>
+    <string name="edit">수정</string>
+    <string name="done">완료</string>
+    <string name="all">전체</string>
+    <string name="none">없음</string>
+    <string name="refresh">새로고침</string>
+    <string name="uncategorized">미분류</string>
+    <string name="no_account">계좌 없음</string>
+    <string name="select_please">선택해 주세요</string>
+    <string name="amount_won">%1$s원</string>
+    <string name="amount_won_signed_plus">+%1$s원</string>
+    <string name="amount_won_signed_minus">-%1$s원</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">홈</string>
+    <string name="nav_calendar">달력</string>
+    <string name="nav_stats">통계</string>
+    <string name="nav_accounts">자산</string>
+    <string name="nav_more">더보기</string>
+
+    <!-- Scopes & Types -->
+    <string name="scope_allowance">용돈</string>
+    <string name="scope_living">생활비</string>
+    <string name="scope_all">전체</string>
+
+    <string name="tx_expense">지출</string>
+    <string name="tx_income">수입</string>
+    <string name="tx_transfer">이체</string>
+
+    <string name="account_type_cash">현금</string>
+    <string name="account_type_card">카드</string>
+    <string name="account_type_bank">은행</string>
+    <string name="account_type_savings">저축</string>
+    <string name="account_type_investment">투자</string>
+    <string name="account_type_other">기타</string>
+
+    <!-- Home -->
+    <string name="home_title">가계부</string>
+    <string name="home_search_cd">검색</string>
+    <string name="home_income">수입</string>
+    <string name="home_expense">지출</string>
+    <string name="home_balance">합계</string>
+    <string name="home_empty">이번 달 거래가 없어요</string>
+    <string name="home_living_pace_title">생활비 소비 페이스</string>
+    <string name="home_living_pace_week">이번 주 생활비 지출</string>
+    <string name="home_living_pace_over">생활비 예산 %1$s원 초과</string>
+    <string name="home_living_pace_daily_detail">남은 %1$d일 · 하루 권장 %2$s원 (잔여 %3$s원)</string>
+    <string name="home_living_pace_no_budget">생활비 예산을 설정하면 하루 권장 지출을 계산해 드려요</string>
+    <string name="home_reminders_title">예정 알림</string>
+    <string name="home_reminder_today">오늘</string>
+    <string name="home_reminder_days_left">%1$d일 후</string>
+    <string name="home_card_billing_title">%1$s 결제일</string>
+    <string name="home_card_billing_subtitle">청구 예정 %1$s원</string>
+    <string name="home_recurring_default_title">반복 거래</string>
+    <string name="home_recurring_subtitle">%1$s원 예정</string>
+
+    <!-- Transaction Edit -->
+    <string name="tx_add_title">거래 추가</string>
+    <string name="tx_edit_title">거래 수정</string>
+    <string name="tx_amount_label">금액 (원)</string>
+    <string name="tx_category_label">카테고리</string>
+    <string name="tx_account_label">계좌</string>
+    <string name="tx_from_account_label">출금 계좌</string>
+    <string name="tx_to_account_label">입금 계좌</string>
+    <string name="tx_date_label">날짜</string>
+    <string name="tx_time_label">시간</string>
+    <string name="tx_time_none">미설정</string>
+    <string name="tx_memo_label">메모</string>
+    <string name="tx_memo_placeholder">메모를 입력하세요</string>
+    <string name="tx_msg_invalid_amount">0원보다 큰 금액을 입력해 주세요</string>
+    <string name="tx_msg_select_category">카테고리를 선택해 주세요</string>
+    <string name="tx_msg_select_account">계좌를 선택해 주세요</string>
+    <string name="tx_msg_select_transfer_accounts">출금/입금 계좌를 모두 선택해 주세요</string>
+    <string name="tx_msg_same_transfer_accounts">출금과 입금 계좌는 달라야 해요</string>
+
+    <!-- Calendar -->
+    <string name="cal_title">달력</string>
+    <string name="cal_balance_as_of">%1$s 기준 잔액</string>
+    <string name="cal_verified">확인 완료</string>
+    <string name="cal_verify_balance">잔액 확인</string>
+    <string name="cal_reconcile_title">%1$s 자산 대조</string>
+    <string name="cal_reconcile_book_balance">가계부상 기준 잔액: %1$s원</string>
+    <string name="cal_reconcile_match">실제 잔액과 일치해요 (확인 완료)</string>
+    <string name="cal_reconcile_cant_find">끝내 누락 내역을 못 찾겠어요 (차액 직접 보정)</string>
+    <string name="cal_reconcile_hint">누락된 거래를 먼저 찾아 입력하는 것을 권장합니다. 정말 찾을 수 없을 때만 최후의 수단으로 보정해 주세요.</string>
+    <string name="cal_reconcile_actual_label">실제 통장/현금 잔액 (원)</string>
+    <string name="cal_reconcile_diff_zero">가계부 잔액과 일치합니다 (추가 내역 없음)</string>
+    <string name="cal_reconcile_diff_plus">차액 +%1$s원 → \'잔액 보정\' 수입 내역이 추가됩니다</string>
+    <string name="cal_reconcile_diff_minus">차액 -%1$s원 → \'잔액 보정\' 지출 내역이 추가됩니다</string>
+    <string name="cal_reconcile_submit">차액 보정 내역 추가 후 확인 완료</string>
+    <string name="cal_reconcile_memo">잔액 보정</string>
+    <string name="cal_add_tx">거래 추가</string>
+
+    <!-- Stats -->
+    <string name="stats_title">통계</string>
+    <string name="stats_total_expense">총 지출</string>
+    <string name="stats_total_income">총 수입</string>
+    <string name="stats_category_breakdown">카테고리별</string>
+    <string name="stats_empty">이번 달 내역이 없어요</string>
+
+    <!-- Search -->
+    <string name="search_title">검색</string>
+    <string name="search_placeholder">메모, 카테고리, 계좌, 금액</string>
+    <string name="search_empty">일치하는 거래가 없어요</string>
+
+    <!-- Accounts -->
+    <string name="acc_title">자산</string>
+    <string name="acc_net_worth">순자산</string>
+    <string name="acc_cash_assets">현금성 자산</string>
+    <string name="acc_card_debt">카드 예정액</string>
+    <string name="acc_month_income">이번 달 수입</string>
+    <string name="acc_month_expense">이번 달 지출</string>
+    <string name="acc_add_title">계좌 추가</string>
+    <string name="acc_edit_title">계좌 수정</string>
+    <string name="acc_name_label">계좌 이름</string>
+    <string name="acc_type_label">유형</string>
+    <string name="acc_initial_balance_label">초기 잔액 (원)</string>
+    <string name="acc_scope_label">가계부 범위</string>
+    <string name="acc_billing_day_label">결제일 (1~31)</string>
+    <string name="acc_monthly_target_label">월 목표 금액 (원)</string>
+    <string name="acc_linked_account_label">연결 출금 계좌</string>
+    <string name="acc_color_label">색상</string>
+    <string name="acc_icon_label">아이콘</string>
+    <string name="acc_detail_title">계좌 상세</string>
+    <string name="acc_msg_enter_name">이름을 입력해 주세요</string>
+
+    <!-- Budgets -->
+    <string name="budget_title">예산</string>
+    <string name="budget_copy_prev">지난달 예산 가져오기</string>
+    <string name="budget_total">총 예산</string>
+    <string name="budget_spent">지출</string>
+    <string name="budget_remaining">남은 예산</string>
+    <string name="budget_over">초과</string>
+    <string name="budget_empty">설정된 예산이 없어요</string>
+    <string name="budget_add_title">예산 추가</string>
+    <string name="budget_edit_title">예산 수정</string>
+    <string name="budget_amount_label">예산 금액 (원)</string>
+    <string name="budget_apply_all">매월 동일하게 적용</string>
+    <string name="budget_apply_all_desc">모든 월에 적용됩니다.</string>
+    <string name="budget_apply_month_desc">이번 달(%1$s)에만 적용됩니다.</string>
+    <string name="budget_category_label">적용 카테고리</string>
+    <string name="budget_msg_enter_amount">금액을 입력해 주세요</string>
+    <string name="budget_msg_copied">지난달 예산 %1$d건을 가져왔어요</string>
+    <string name="budget_msg_nothing_to_copy">가져올 지난달 예산이 없어요</string>
+
+    <!-- Categories -->
+    <string name="cat_title">카테고리</string>
+    <string name="cat_add_title">카테고리 추가</string>
+    <string name="cat_edit_title">카테고리 수정</string>
+    <string name="cat_name_label">카테고리 이름</string>
+    <string name="cat_type_label">유형</string>
+    <string name="cat_color_label">색상</string>
+    <string name="cat_icon_label">아이콘</string>
+    <string name="cat_msg_enter_name">이름을 입력해 주세요</string>
+    <string name="cat_msg_cannot_delete_default">기본 카테고리는 삭제할 수 없어요</string>
+    <string name="cat_msg_cannot_delete">삭제할 수 없어요</string>
+
+    <!-- Recurring -->
+    <string name="rec_title">반복 거래</string>
+    <string name="rec_empty">설정된 반복 거래가 없어요</string>
+    <string name="rec_add_title">반복 거래 추가</string>
+    <string name="rec_edit_title">반복 거래 수정</string>
+    <string name="rec_freq_daily">매일</string>
+    <string name="rec_freq_weekly">매주</string>
+    <string name="rec_freq_monthly">매월</string>
+    <string name="rec_freq_yearly">매년</string>
+    <string name="rec_next_date">다음 %1$s</string>
+    <string name="rec_msg_enter_amount">금액을 입력해 주세요</string>
+    <string name="rec_msg_select_account">계좌를 선택해 주세요</string>
+
+    <!-- More & Settings -->
+    <string name="more_title">더보기</string>
+    <string name="more_section_manage">자주 쓰는 관리</string>
+    <string name="more_section_app">데이터 &amp; 앱 설정</string>
+    <string name="more_categories">카테고리</string>
+    <string name="more_categories_sub">%1$d개 분류</string>
+    <string name="more_budgets">예산 관리</string>
+    <string name="more_budgets_sub">용돈·생활비 목표</string>
+    <string name="more_recurring">반복 거래</string>
+    <string name="more_recurring_sub">활성 %1$d건</string>
+    <string name="more_notifications">알림 인식</string>
+    <string name="more_notifications_pending">대기 %1$d건</string>
+    <string name="more_notifications_sub">결제 자동 수집</string>
+    <string name="more_backup">백업 및 내보내기</string>
+    <string name="more_backup_sub">JSON 전체 백업 · 엑셀용 CSV</string>
+    <string name="more_security">앱 잠금</string>
+    <string name="more_security_sub">PIN 비밀번호 및 생체인증</string>
+    <string name="more_lock_on">켜짐</string>
+    <string name="more_lock_off">꺼짐</string>
+    <string name="more_theme">테마 및 언어</string>
+    <string name="more_hero_title">내 가계부</string>
+    <string name="more_hero_accounts">계좌 %1$d개 관리 중</string>
+    <string name="more_hero_net_worth">현재 순자산</string>
+
+    <!-- Theme & Language -->
+    <string name="theme_title">테마 및 언어</string>
+    <string name="theme_mode_label">화면 모드</string>
+    <string name="theme_system">시스템 설정에 따름</string>
+    <string name="theme_system_desc">기기 설정의 다크 모드를 따라갑니다</string>
+    <string name="theme_light">라이트 모드</string>
+    <string name="theme_light_desc">항상 밝은 테마</string>
+    <string name="theme_dark">다크 모드</string>
+    <string name="theme_dark_desc">항상 어두운 테마</string>
+    <string name="theme_palette_label">포인트 색상</string>
+    <string name="theme_language_label">언어</string>
+    <string name="lang_system">시스템 기본값</string>
+    <string name="lang_ko">한국어</string>
+    <string name="lang_en">English</string>
+    <string name="palette_blue">에어리 블루</string>
+    <string name="palette_teal">민트 틸</string>
+    <string name="palette_indigo">인디고</string>
+    <string name="palette_emerald">포레스트</string>
+    <string name="palette_coral">웜 코랄</string>
+    <string name="palette_mono">모노</string>
+
+    <!-- Backup -->
+    <string name="backup_title">백업/복원</string>
+    <string name="backup_desc">전체 데이터를 JSON 파일로 저장하거나 복원합니다.\n복원하면 현재 데이터가 모두 덮어써집니다.</string>
+    <string name="backup_export_json">백업 (JSON)</string>
+    <string name="backup_export_csv">엑셀용 내보내기 (CSV)</string>
+    <string name="backup_restore">복원</string>
+    <string name="backup_csv_header">날짜,유형,카테고리,계좌,입금계좌,금액,메모</string>
+    <string name="backup_err_open_out">출력 스트림을 열 수 없어요</string>
+    <string name="backup_err_open_in">입력 스트림을 열 수 없어요</string>
+    <string name="backup_msg_exported">%1$d건 백업 완료</string>
+    <string name="backup_msg_csv_exported">%1$d건 CSV 내보내기 완료</string>
+    <string name="backup_msg_restored">%1$d건 복원 완료</string>
+    <string name="backup_msg_failed">실패: %1$s</string>
+
+    <!-- Security & Lock -->
+    <string name="security_title">보안 및 잠금</string>
+    <string name="security_lock_enable">앱 잠금 사용</string>
+    <string name="security_biometric_enable">생체인증 사용</string>
+    <string name="security_change_pin">PIN 변경</string>
+    <string name="lock_title">앱 잠금</string>
+    <string name="lock_enter_pin">PIN을 입력해 주세요</string>
+    <string name="lock_wrong_pin">PIN이 일치하지 않아요</string>
+    <string name="lock_biometric_title">잠금 해제</string>
+    <string name="lock_biometric_subtitle">생체인증으로 잠금을 해제하세요</string>
+    <string name="lock_use_pin">비밀번호 사용</string>
+
+    <!-- Notification Inbox -->
+    <string name="notif_title">결제 알림함</string>
+    <string name="notif_permission_needed">결제 알림을 자동으로 모으려면 알림 접근 권한이 필요해요.</string>
+    <string name="notif_open_settings">설정 열기</string>
+    <string name="notif_empty">대기 중인 결제 알림이 없어요</string>
+    <string name="notif_register">등록</string>
+    <string name="notif_dismiss">무시</string>
+
+    <!-- Widget -->
+    <string name="widget_refresh">↻ 새로고침</string>
+    <string name="widget_assets">자산 현황</string>
+    <string name="widget_hide">숨김</string>
+    <string name="widget_show">보기</string>
+    <string name="widget_masked_amount">••••••원</string>
+    <string name="widget_more_accounts">외 %1$d개 계좌</string>
+    <string name="widget_quick_expense">+ 지출</string>
+    <string name="widget_quick_income">+ 수입</string>
+
+    <!-- Extra ViewModel Messages -->
+    <string name="rec_msg_check_transfer_accounts">이체 계좌를 확인해 주세요</string>
+    <string name="stats_tab_expense">지출</string>
+    <string name="stats_tab_income">수입</string>
+    <string name="stats_tab_asset">자산</string>
+    <string name="stats_top_weekday">%1$s요일 지출 비중 %2$d%%</string>
+    <string name="acc_msg_no_bank_for_card">출금할 통장/현금 계좌를 찾을 수 없어요</string>
+    <string name="acc_card_payment_memo">%1$s 카드대금 결제</string>
+    <string name="acc_msg_card_settled">카드값 %1$s원을 정산했어요</string>
+    <string name="security_msg_pin_mismatch">비밀번호가 일치하지 않아요</string>
+    <string name="security_msg_pin_set">비밀번호가 설정되었어요</string>
+    <string name="security_msg_lock_disabled">잠금이 해제되었어요</string>
+    <string name="backup_unknown_error">알 수 없는 오류</string>
+    <string name="backup_msg_backup_failed">백업 실패: %1$s</string>
+    <string name="backup_msg_csv_failed">CSV 내보내기 실패: %1$s</string>
+    <string name="backup_msg_restore_failed">복원 실패: %1$s</string>
+    <string name="tx_split_tag">(정산 반영)</string>
+    <string name="notif_msg_no_account">활성 계좌가 없어 등록할 수 없어요</string>
+    <string name="notif_msg_recorded">가계부에 등록했어요</string>
+    <string name="cal_msg_verified_until">%1$s까지 잔액 확인 완료</string>
+    <string name="cal_msg_adjusted_and_verified">차액 %1$s원 보정 및 확인 완료</string>
+</resources>

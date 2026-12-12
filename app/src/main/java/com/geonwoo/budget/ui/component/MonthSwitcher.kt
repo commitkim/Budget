@@ -17,7 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.geonwoo.budget.R
 import com.geonwoo.budget.util.formatYm
 import java.time.YearMonth
 
@@ -39,7 +41,7 @@ fun MonthSwitcher(
         IconButton(onClick = onPrev) {
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.ArrowBackIos,
-                contentDescription = "이전 달",
+                contentDescription = stringResource(R.string.back),
                 modifier = Modifier.padding(start = 6.dp)
             )
         }
@@ -58,7 +60,7 @@ fun MonthSwitcher(
         IconButton(onClick = onNext) {
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.ArrowForwardIos,
-                contentDescription = "다음 달"
+                contentDescription = stringResource(R.string.done)
             )
         }
     }

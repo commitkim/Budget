@@ -1,5 +1,6 @@
 package com.geonwoo.budget.ui.budget
 
+import com.geonwoo.budget.R
 import com.geonwoo.budget.data.local.entity.AccountEntity
 import com.geonwoo.budget.data.local.entity.BudgetEntity
 import com.geonwoo.budget.data.local.entity.CategoryEntity
@@ -18,6 +19,7 @@ import com.geonwoo.budget.testutil.FakeBudgetDao
 import com.geonwoo.budget.testutil.FakeCategoryDao
 import com.geonwoo.budget.testutil.FakeTransactionDao
 import com.geonwoo.budget.testutil.fakeContext
+import com.geonwoo.budget.ui.util.UiText
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -65,7 +67,7 @@ class BudgetListViewModelTest {
             assertEquals(30000L, state.totalSpent)
 
             containerHost.onAction(BudgetListAction.CopyFromPreviousMonth)
-            expectSideEffect(BudgetListEvent.ShowMessage("지난달 예산 1건을 가져왔어요"))
+            expectSideEffect(BudgetListEvent.ShowMessage(UiText.Res(R.string.budget_msg_copied, 1)))
             val afterCopy = awaitInternalState()
             assertEquals(200000L, afterCopy.totalBudget)
             cancelAndIgnoreRemainingItems()

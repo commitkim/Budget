@@ -217,7 +217,7 @@ class SummaryWidget : GlanceAppWidget() {
                     modifier = GlanceModifier.defaultWeight()
                 )
                 Text(
-                    text = "↻ 새로고침",
+                    text = ctx.getString(com.geonwoo.budget.R.string.widget_refresh),
                     style = TextStyle(
                         color = cp(colors.muted),
                         fontSize = 11.sp,
@@ -248,7 +248,7 @@ class SummaryWidget : GlanceAppWidget() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "자산 현황",
+                        text = ctx.getString(com.geonwoo.budget.R.string.widget_assets),
                         style = TextStyle(
                             color = cp(colors.muted),
                             fontSize = 11.sp,
@@ -257,7 +257,10 @@ class SummaryWidget : GlanceAppWidget() {
                         modifier = GlanceModifier.defaultWeight()
                     )
                     Text(
-                        text = if (showAssets) "숨김" else "보기",
+                        text = ctx.getString(
+                            if (showAssets) com.geonwoo.budget.R.string.widget_hide
+                            else com.geonwoo.budget.R.string.widget_show
+                        ),
                         style = TextStyle(
                             color = cp(colors.brand),
                             fontSize = 11.sp,
@@ -286,7 +289,11 @@ class SummaryWidget : GlanceAppWidget() {
                                 modifier = GlanceModifier.defaultWeight()
                             )
                             Text(
-                                text = if (showAssets) "${acc.balance.formatMoney()}원" else "••••••원",
+                                text = if (showAssets) {
+                                    ctx.getString(com.geonwoo.budget.R.string.amount_won, acc.balance.formatMoney())
+                                } else {
+                                    ctx.getString(com.geonwoo.budget.R.string.widget_masked_amount)
+                                },
                                 style = TextStyle(
                                     color = cp(if (showAssets && acc.balance < 0L) ExpenseColor else colors.onSurface),
                                     fontSize = 12.sp,
@@ -299,7 +306,7 @@ class SummaryWidget : GlanceAppWidget() {
                     val remaining = accountItems.size - visible.size
                     if (remaining > 0) {
                         Text(
-                            text = "외 ${remaining}개 계좌",
+                            text = ctx.getString(com.geonwoo.budget.R.string.widget_more_accounts, remaining),
                             style = TextStyle(
                                 color = cp(colors.muted),
                                 fontSize = 10.sp
@@ -323,7 +330,7 @@ class SummaryWidget : GlanceAppWidget() {
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "+ 지출",
+                        text = ctx.getString(com.geonwoo.budget.R.string.widget_quick_expense),
                         style = TextStyle(
                             color = cp(ExpenseColor),
                             fontSize = 12.sp,
@@ -342,7 +349,7 @@ class SummaryWidget : GlanceAppWidget() {
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "+ 수입",
+                        text = ctx.getString(com.geonwoo.budget.R.string.widget_quick_income),
                         style = TextStyle(
                             color = cp(IncomeColor),
                             fontSize = 12.sp,

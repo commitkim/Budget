@@ -1,7 +1,9 @@
 package com.geonwoo.budget.data.datastore
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.datastore.core.DataStore
+import com.geonwoo.budget.R
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -17,26 +19,27 @@ import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-enum class ThemeMode {
-    SYSTEM,
-    LIGHT,
-    DARK
+enum class ThemeMode(@StringRes val labelRes: Int) {
+    SYSTEM(R.string.theme_system),
+    LIGHT(R.string.theme_light),
+    DARK(R.string.theme_dark)
 }
 
 enum class AccentPalette(
     val label: String,
+    @StringRes val labelRes: Int,
     val primaryHex: Long,
     val darkHex: Long,
     val softHex: Long,
     val bgLightHex: Long,
     val chipLightHex: Long
 ) {
-    BLUE("에어리 블루", 0xFF3182F6, 0xFF1E64D8, 0xFFDBEAFE, 0xFFFAFCFF, 0xFFEEF2F8),
-    TEAL("민트 틸", 0xFF46C1C6, 0xFF2FA4A9, 0xFFDCF2F2, 0xFFFAFCFC, 0xFFEFF5F6),
-    INDIGO("인디고", 0xFF5B63E6, 0xFF434BC9, 0xFFE6E8FC, 0xFFFAFAFD, 0xFFF1F1FA),
-    EMERALD("포레스트", 0xFF1E6F5C, 0xFF155243, 0xFFD1FAE5, 0xFFFDFCFA, 0xFFF5F2EC),
-    CORAL("웜 코랄", 0xFFF06452, 0xFFD44836, 0xFFFEE5E0, 0xFFFDFBFB, 0xFFF7F0ED),
-    MONO("모노", 0xFF374151, 0xFF1F2937, 0xFFE5E7EB, 0xFFFAFAFC, 0xFFF0F2F6)
+    BLUE("에어리 블루", R.string.palette_blue, 0xFF3182F6, 0xFF1E64D8, 0xFFDBEAFE, 0xFFFAFCFF, 0xFFEEF2F8),
+    TEAL("민트 틸", R.string.palette_teal, 0xFF46C1C6, 0xFF2FA4A9, 0xFFDCF2F2, 0xFFFAFCFC, 0xFFEFF5F6),
+    INDIGO("인디고", R.string.palette_indigo, 0xFF5B63E6, 0xFF434BC9, 0xFFE6E8FC, 0xFFFAFAFD, 0xFFF1F1FA),
+    EMERALD("포레스트", R.string.palette_emerald, 0xFF1E6F5C, 0xFF155243, 0xFFD1FAE5, 0xFFFDFCFA, 0xFFF5F2EC),
+    CORAL("웜 코랄", R.string.palette_coral, 0xFFF06452, 0xFFD44836, 0xFFFEE5E0, 0xFFFDFBFB, 0xFFF7F0ED),
+    MONO("모노", R.string.palette_mono, 0xFF374151, 0xFF1F2937, 0xFFE5E7EB, 0xFFFAFAFC, 0xFFF0F2F6)
 }
 
 data class AppSettings(

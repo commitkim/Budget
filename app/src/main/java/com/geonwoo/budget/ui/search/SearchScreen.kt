@@ -26,8 +26,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.geonwoo.budget.R
 import org.orbitmvi.orbit.compose.collectAsState
 import com.geonwoo.budget.ui.component.groupByDay
 import com.geonwoo.budget.ui.component.transactionDailyList
@@ -46,12 +48,12 @@ fun SearchScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("검색") },
+                title = { Text(stringResource(R.string.search_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "뒤로"
+                            contentDescription = stringResource(R.string.back)
                         )
                     }
                 },
@@ -73,7 +75,7 @@ fun SearchScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
-                placeholder = { Text("메모, 카테고리, 계좌, 금액") },
+                placeholder = { Text(stringResource(R.string.search_placeholder)) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Outlined.Search,
@@ -92,7 +94,7 @@ fun SearchScreen(
                     contentAlignment = Alignment.TopCenter
                 ) {
                     Text(
-                        text = "검색어를 입력하세요",
+                        text = stringResource(R.string.search_placeholder),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -105,7 +107,7 @@ fun SearchScreen(
                     contentAlignment = Alignment.TopCenter
                 ) {
                     Text(
-                        text = "결과가 없어요",
+                        text = stringResource(R.string.search_empty),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

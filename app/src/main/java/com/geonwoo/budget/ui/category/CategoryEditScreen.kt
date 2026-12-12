@@ -47,6 +47,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.orbitmvi.orbit.compose.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import com.geonwoo.budget.ui.util.asString
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.ui.component.CategoryIcon
 import com.geonwoo.budget.ui.component.iconFor
@@ -60,10 +62,11 @@ fun CategoryEditScreen(
     val ui by vm.collectAsState()
     val snackbar = remember { SnackbarHostState() }
 
+    val context = LocalContext.current
     vm.collectSideEffect { ev ->
         when (ev) {
             CategoryEditEvent.Done -> onDone()
-            is CategoryEditEvent.Message -> snackbar.showSnackbar(ev.text)
+            is CategoryEditEvent.Message -> snackbar.showSnackbar(ev.text.asString(context))
         }
     }
 
