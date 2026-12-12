@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.BudgetBook" parent="@android:style/Theme.Material.NoActionBar" />
+
+    <style name="Theme.BudgetBook.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#101418</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.BudgetBook</item>
+    </style>
+</resources>
