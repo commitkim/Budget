@@ -55,4 +55,7 @@ interface AccountDao {
         """
     )
     fun observeBalances(): Flow<List<AccountBalance>>
+
+    @Query("DELETE FROM accounts")
+    suspend fun deleteAll()
 }

@@ -248,4 +248,7 @@ interface TransactionDao {
         insert(out)
         insert(income)
     }
+
+    @Query("DELETE FROM transactions")
+    suspend fun deleteAll()
 }

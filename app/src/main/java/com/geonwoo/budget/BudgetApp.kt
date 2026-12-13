@@ -52,7 +52,6 @@ class BudgetApp : Application(), Configuration.Provider {
             .build()
 
     override fun onCreate() {
-        super.onCreate()
         initKoin {
             androidContext(this@BudgetApp)
             allowOverride(true)
@@ -62,6 +61,7 @@ class BudgetApp : Application(), Configuration.Provider {
                 }
             )
         }
+        super.onCreate()
         scope.launch {
             runCatching { categoryRepo.importMissingDefaults() }
             runCatching { applyRecurring() }

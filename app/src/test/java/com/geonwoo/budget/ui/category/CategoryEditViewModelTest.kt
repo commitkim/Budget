@@ -52,6 +52,10 @@ private class FakeCategoryDao(initial: List<CategoryEntity> = emptyList()) : Cat
 
     override suspend fun maxSortOrder(type: TransactionType): Int? =
         items.value.filter { it.type == type }.maxOfOrNull { it.sortOrder }
+
+    override suspend fun deleteAll() {
+        items.value = emptyList()
+    }
 }
 
 class CategoryEditViewModelTest {

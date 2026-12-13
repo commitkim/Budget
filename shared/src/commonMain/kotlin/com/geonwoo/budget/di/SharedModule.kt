@@ -3,6 +3,7 @@ package com.geonwoo.budget.di
 import androidx.room.RoomDatabase
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import com.geonwoo.budget.data.backup.BackupRepository
 import com.geonwoo.budget.data.datastore.AppSettingsStore
 import com.geonwoo.budget.data.local.BudgetDatabase
 import com.geonwoo.budget.data.local.Seed
@@ -32,6 +33,7 @@ import com.geonwoo.budget.ui.more.MoreViewModel
 import com.geonwoo.budget.ui.recurring.RecurringEditViewModel
 import com.geonwoo.budget.ui.recurring.RecurringListViewModel
 import com.geonwoo.budget.ui.search.SearchViewModel
+import com.geonwoo.budget.ui.settings.BackupViewModel
 import com.geonwoo.budget.ui.settings.ThemeViewModel
 import com.geonwoo.budget.ui.stats.StatsViewModel
 import com.geonwoo.budget.ui.transaction.TransactionEditViewModel
@@ -101,6 +103,7 @@ val sharedModule: Module = module {
     single { LedgerScopeSelection() }
     single { MonthSelection() }
     single { ApplyRecurringUseCase(get(), get()) }
+    single { BackupRepository(get(), get()) }
     single { NotificationCountProvider.Empty }
 
     viewModel { SearchViewModel(get()) }
@@ -118,6 +121,7 @@ val sharedModule: Module = module {
     viewModel { RecurringEditViewModel(get(), get(), get(), get()) }
     viewModel { TransactionEditViewModel(get(), get(), get(), get(), get(), get()) }
     viewModel { ThemeViewModel(get()) }
+    viewModel { BackupViewModel(get()) }
     viewModel { MoreViewModel(get(), get(), get(), get(), get(), get()) }
 }
 

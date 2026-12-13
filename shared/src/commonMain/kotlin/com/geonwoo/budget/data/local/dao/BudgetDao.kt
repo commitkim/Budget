@@ -26,4 +26,7 @@ interface BudgetDao {
 
     @Query("DELETE FROM budgets WHERE id = :id")
     suspend fun delete(id: Long)
+
+    @Query("DELETE FROM budgets")
+    suspend fun deleteAll()
 }

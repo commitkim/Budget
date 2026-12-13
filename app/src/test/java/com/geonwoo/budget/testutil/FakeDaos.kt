@@ -66,6 +66,10 @@ class FakeCategoryDao(initial: List<CategoryEntity> = emptyList()) : CategoryDao
 
     override suspend fun maxSortOrder(type: TransactionType): Int? =
         items.value.filter { it.type == type }.maxOfOrNull { it.sortOrder }
+
+    override suspend fun deleteAll() {
+        items.value = emptyList()
+    }
 }
 
 class FakeAccountDao(
@@ -118,6 +122,10 @@ class FakeAccountDao(
                 AccountBalance(a.id, a.initialBalance + income - expense + transferIn - transferOut)
             }
         }
+
+    override suspend fun deleteAll() {
+        items.value = emptyList()
+    }
 }
 
 class FakeBudgetDao(initial: List<BudgetEntity> = emptyList()) : BudgetDao {
@@ -143,6 +151,10 @@ class FakeBudgetDao(initial: List<BudgetEntity> = emptyList()) : BudgetDao {
 
     override suspend fun delete(id: Long) {
         items.value = items.value.filterNot { it.id == id }
+    }
+
+    override suspend fun deleteAll() {
+        items.value = emptyList()
     }
 }
 
@@ -170,6 +182,10 @@ class FakeRecurringRuleDao(initial: List<RecurringRuleEntity> = emptyList()) : R
 
     override suspend fun delete(id: Long) {
         items.value = items.value.filterNot { it.id == id }
+    }
+
+    override suspend fun deleteAll() {
+        items.value = emptyList()
     }
 }
 
@@ -290,5 +306,9 @@ class FakeTransactionDao(
 
     override suspend fun deleteByTransferGroupId(groupId: String) {
         items.value = items.value.filterNot { it.transferGroupId == groupId }
+    }
+
+    override suspend fun deleteAll() {
+        items.value = emptyList()
     }
 }

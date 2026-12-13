@@ -54,7 +54,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
 
     BudgetBookTheme(darkTheme = darkTheme, accent = settings.accentPalette) {
         Surface(modifier = Modifier.fillMaxSize()) {
-            AppNav()
+            AppNav(useIosTransitions = true)
         }
     }
 }

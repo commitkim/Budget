@@ -1,6 +1,7 @@
 package com.geonwoo.budget.ui.nav
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -46,6 +47,7 @@ import com.geonwoo.budget.ui.more.MoreScreen
 import com.geonwoo.budget.ui.recurring.RecurringEditScreen
 import com.geonwoo.budget.ui.recurring.RecurringListScreen
 import com.geonwoo.budget.ui.search.SearchScreen
+import com.geonwoo.budget.ui.settings.BackupScreen
 import com.geonwoo.budget.ui.settings.ThemeScreen
 import com.geonwoo.budget.ui.stats.StatsScreen
 import com.geonwoo.budget.ui.transaction.TransactionEditScreen
@@ -56,8 +58,8 @@ import kotlinx.datetime.LocalDate
 fun AppNav(
     quickTxType: String? = null,
     onQuickTxHandled: () -> Unit = {},
+    useIosTransitions: Boolean = false,
     notificationsScreen: @Composable (onBack: () -> Unit) -> Unit = { PlatformFeatureNoticeScreen("알림 인식", it) },
-    backupScreen: @Composable (onBack: () -> Unit) -> Unit = { PlatformFeatureNoticeScreen("백업 및 내보내기", it) },
     securityScreen: @Composable (onBack: () -> Unit) -> Unit = { PlatformFeatureNoticeScreen("앱 잠금", it) },
 ) {
     val nav = rememberNavController()
@@ -96,30 +98,35 @@ fun AppNav(
                 val target = targetState.destination.route
                 when {
                     target in tabRoutes -> fadeIn(tween(160))
+                    useIosTransitions -> slideInHorizontally(tween(300)) { it }
                     target in modalRoutes -> slideInVertically(tween(260)) { it / 4 } + fadeIn(tween(200))
                     else -> slideInHorizontally(tween(240)) { it / 3 } + fadeIn(tween(200))
                 }
             },
             exitTransition = {
                 val target = targetState.destination.route
-                if (target in tabRoutes && initialState.destination.route in tabRoutes) {
-                    fadeOut(tween(140))
-                } else {
-                    fadeOut(tween(180))
+                val initial = initialState.destination.route
+                when {
+                    target in tabRoutes && initial in tabRoutes -> fadeOut(tween(140))
+                    useIosTransitions -> slideOutHorizontally(tween(300)) { -it / 4 }
+                    else -> fadeOut(tween(180))
                 }
             },
             popEnterTransition = {
                 val initial = initialState.destination.route
-                if (initial in tabRoutes) {
-                    fadeIn(tween(160))
-                } else {
-                    fadeIn(tween(200))
+                val target = targetState.destination.route
+                when {
+                    initial in tabRoutes && target in tabRoutes -> fadeIn(tween(160))
+                    useIosTransitions -> slideInHorizontally(tween(280, easing = LinearEasing)) { -it / 4 }
+                    initial in tabRoutes -> fadeIn(tween(160))
+                    else -> fadeIn(tween(200))
                 }
             },
             popExitTransition = {
                 val initial = initialState.destination.route
                 when {
                     initial in tabRoutes -> fadeOut(tween(140))
+                    useIosTransitions -> slideOutHorizontally(tween(280, easing = LinearEasing)) { it }
                     initial in modalRoutes -> slideOutVertically(tween(220)) { it / 4 } + fadeOut(tween(180))
                     else -> slideOutHorizontally(tween(220)) { it / 3 } + fadeOut(tween(180))
                 }
@@ -180,7 +187,7 @@ fun AppNav(
                 )
             }
             composable(Routes.BACKUP) {
-                backupScreen { nav.popBackStack() }
+                BackupScreen(onBack = { nav.popBackStack() })
             }
             composable(Routes.SECURITY) {
                 securityScreen { nav.popBackStack() }

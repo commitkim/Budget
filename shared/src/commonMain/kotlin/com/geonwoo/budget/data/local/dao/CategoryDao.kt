@@ -37,4 +37,7 @@ interface CategoryDao {
 
     @Query("SELECT MAX(sortOrder) FROM categories WHERE type = :type")
     suspend fun maxSortOrder(type: TransactionType): Int?
+
+    @Query("DELETE FROM categories")
+    suspend fun deleteAll()
 }
