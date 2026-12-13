@@ -201,6 +201,8 @@
     <string name="more_lock_on">On</string>
     <string name="more_lock_off">Off</string>
     <string name="more_theme">Theme &amp; Language</string>
+    <string name="more_living_tab">Show Living Tab</string>
+    <string name="more_living_tab_sub">Show Living tab in Home, Calendar, Stats, and Budgets</string>
     <string name="more_hero_title">My Budget</string>
     <string name="more_hero_accounts">Managing %1$d accounts</string>
     <string name="more_hero_net_worth">Current Net Worth</string>

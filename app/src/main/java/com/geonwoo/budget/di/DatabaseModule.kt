@@ -1,63 +1,40 @@
 package com.geonwoo.budget.di
 
-import android.content.Context
-import androidx.room.Room
-import androidx.room.RoomDatabase
-import androidx.sqlite.db.SupportSQLiteDatabase
+import com.geonwoo.budget.data.datastore.AppSettingsStore
 import com.geonwoo.budget.data.local.BudgetDatabase
-import com.geonwoo.budget.data.local.Seed
 import com.geonwoo.budget.data.local.dao.AccountDao
 import com.geonwoo.budget.data.local.dao.BudgetDao
 import com.geonwoo.budget.data.local.dao.CategoryDao
 import com.geonwoo.budget.data.local.dao.RecurringRuleDao
 import com.geonwoo.budget.data.local.dao.TransactionDao
-import com.geonwoo.budget.data.local.migrations.MIGRATION_1_2
-import com.geonwoo.budget.data.local.migrations.MIGRATION_2_3
-import com.geonwoo.budget.data.local.migrations.MIGRATION_3_4
-import com.geonwoo.budget.data.local.migrations.MIGRATION_4_5
+import com.geonwoo.budget.data.repository.AccountRepository
+import com.geonwoo.budget.data.repository.BudgetRepository
+import com.geonwoo.budget.data.repository.CategoryRepository
+import com.geonwoo.budget.data.repository.RecurringRepository
+import com.geonwoo.budget.data.repository.TransactionRepository
+import com.geonwoo.budget.domain.state.LedgerScopeSelection
+import com.geonwoo.budget.domain.state.MonthSelection
+import com.geonwoo.budget.domain.usecase.ApplyRecurringUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
-import javax.inject.Provider
+import org.koin.core.context.GlobalContext
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
 
+    private fun koin() = GlobalContext.get()
+
     @Provides
     @Singleton
-    fun provideDatabase(
-        @ApplicationContext context: Context,
-        categoryDaoProvider: Provider<CategoryDao>,
-        accountDaoProvider: Provider<AccountDao>
-    ): BudgetDatabase {
-        return Room.databaseBuilder(context, BudgetDatabase::class.java, "budgetbook.db")
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
-            .addCallback(object : RoomDatabase.Callback() {
-                override fun onCreate(db: SupportSQLiteDatabase) {
-                    super.onCreate(db)
-                    val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-                    scope.launch {
-                        val cd = categoryDaoProvider.get()
-                        if (cd.count() == 0) {
-                            cd.insertAll(Seed.defaultCategories())
-                        }
-                        val ad = accountDaoProvider.get()
-                        if (ad.count() == 0) {
-                            ad.insertAll(Seed.defaultAccounts())
-                        }
-                    }
-                }
-            })
-            .build()
-    }
+    fun provideDatabase(): BudgetDatabase = koin().get()
+
+    @Provides
+    @Singleton
+    fun provideAppSettingsStore(): AppSettingsStore = koin().get()
 
     @Provides
     fun provideCategoryDao(db: BudgetDatabase): CategoryDao = db.categoryDao()
@@ -73,4 +50,36 @@ object DatabaseModule {
 
     @Provides
     fun provideRecurringRuleDao(db: BudgetDatabase): RecurringRuleDao = db.recurringRuleDao()
+
+    @Provides
+    @Singleton
+    fun provideAccountRepository(): AccountRepository = koin().get()
+
+    @Provides
+    @Singleton
+    fun provideCategoryRepository(): CategoryRepository = koin().get()
+
+    @Provides
+    @Singleton
+    fun provideBudgetRepository(): BudgetRepository = koin().get()
+
+    @Provides
+    @Singleton
+    fun provideLedgerScopeSelection(): LedgerScopeSelection = koin().get()
+
+    @Provides
+    @Singleton
+    fun provideMonthSelection(): MonthSelection = koin().get()
+
+    @Provides
+    @Singleton
+    fun provideTransactionRepository(): TransactionRepository = koin().get()
+
+    @Provides
+    @Singleton
+    fun provideRecurringRepository(): RecurringRepository = koin().get()
+
+    @Provides
+    @Singleton
+    fun provideApplyRecurringUseCase(): ApplyRecurringUseCase = koin().get()
 }

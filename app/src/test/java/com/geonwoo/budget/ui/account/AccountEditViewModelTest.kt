@@ -1,7 +1,8 @@
 package com.geonwoo.budget.ui.account
 
 import androidx.lifecycle.SavedStateHandle
-import com.geonwoo.budget.R
+import budget.shared.generated.resources.Res
+import budget.shared.generated.resources.acc_msg_enter_name
 import com.geonwoo.budget.data.repository.AccountRepository
 import com.geonwoo.budget.domain.model.AccountType
 import com.geonwoo.budget.domain.model.LedgerScope
@@ -29,7 +30,7 @@ class AccountEditViewModelTest {
         vm.testWithInternalState(this) {
             assertEquals(LedgerScope.LIVING, containerHost.container.stateFlow.value.ledgerScope)
             containerHost.onAction(AccountEditAction.Save)
-            expectSideEffect(AccountEditEvent.Message(UiText.Res(R.string.acc_msg_enter_name)))
+            expectSideEffect(AccountEditEvent.Message(UiText.Res(Res.string.acc_msg_enter_name)))
         }
         assertEquals(0, dao.count())
     }

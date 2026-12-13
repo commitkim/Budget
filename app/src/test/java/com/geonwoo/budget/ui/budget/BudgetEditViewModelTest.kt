@@ -1,7 +1,8 @@
 package com.geonwoo.budget.ui.budget
 
 import androidx.lifecycle.SavedStateHandle
-import com.geonwoo.budget.R
+import budget.shared.generated.resources.Res
+import budget.shared.generated.resources.budget_msg_enter_amount
 import com.geonwoo.budget.data.repository.BudgetRepository
 import com.geonwoo.budget.data.repository.CategoryRepository
 import com.geonwoo.budget.domain.model.LedgerScope
@@ -23,21 +24,21 @@ class BudgetEditViewModelTest {
         val budgetDao = FakeBudgetDao()
         val vm = BudgetEditViewModel(
             savedState = SavedStateHandle(),
-            repo = BudgetRepository(budgetDao, fakeContext()),
+            repo = BudgetRepository(budgetDao),
             categoryRepo = CategoryRepository(FakeCategoryDao()),
             ledgerScopeSelection = LedgerScopeSelection(),
         )
 
         vm.testWithInternalState(this) {
             containerHost.onAction(BudgetEditAction.Save)
-            expectSideEffect(BudgetEditEvent.Message(UiText.Res(R.string.budget_msg_enter_amount)))
+            expectSideEffect(BudgetEditEvent.Message(UiText.Res(Res.string.budget_msg_enter_amount)))
         }
     }
 
     @Test
     fun `valid amount saves recurring ALL budget and supports delete`() = runTest {
         val budgetDao = FakeBudgetDao()
-        val repo = BudgetRepository(budgetDao, fakeContext())
+        val repo = BudgetRepository(budgetDao)
         val vm = BudgetEditViewModel(
             savedState = SavedStateHandle(),
             repo = repo,

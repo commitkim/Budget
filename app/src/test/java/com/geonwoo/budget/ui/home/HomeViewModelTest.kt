@@ -25,17 +25,16 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
 import org.orbitmvi.orbit.test.testWithInternalState
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.format.DateTimeFormatter
+import com.geonwoo.budget.util.YearMonth
+import com.geonwoo.budget.util.todayNow
 
 class HomeViewModelTest {
 
     @Test
     fun `filters transactions by ledger scope and computes living pace`() = runTest {
-        val today = LocalDate.now()
+        val today = todayNow()
         val ym = YearMonth.from(today)
-        val ymStr = ym.format(DateTimeFormatter.ofPattern("yyyy-MM"))
+        val ymStr = ym.formatIsoYm()
 
         val accounts = listOf(
             AccountEntity(1L, "용돈통장", AccountType.BANK, 0L, 0, "bank", 0, false, LedgerScope.ALLOWANCE),
@@ -50,11 +49,10 @@ class HomeViewModelTest {
         val ctx = fakeContext()
 
         val vm = HomeViewModel(
-            repo = TransactionRepository(FakeTransactionDao(txs, accounts = accounts), ctx),
+            repo = TransactionRepository(FakeTransactionDao(txs, accounts = accounts)),
             accountRepo = AccountRepository(FakeAccountDao(accounts, txFlow)),
             budgetRepo = BudgetRepository(
                 FakeBudgetDao(listOf(BudgetEntity(1L, null, ymStr, 600000L, LedgerScope.LIVING))),
-                ctx
             ),
             recurringRepo = RecurringRepository(FakeRecurringRuleDao()),
             monthSelection = MonthSelection().apply { set(ym) },

@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Budget"
 include(":app")
+include(":shared")

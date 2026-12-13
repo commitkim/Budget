@@ -10,7 +10,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.orbitmvi.orbit.test.testWithInternalState
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
 
 class SearchViewModelTest {
 
@@ -18,11 +18,11 @@ class SearchViewModelTest {
     fun `setQuery debounces and returns matching transactions`() = runTest {
         val dao = FakeTransactionDao(
             initial = listOf(
-                TransactionEntity(1L, TransactionType.EXPENSE, 4500L, null, 1L, null, null, LocalDate.of(2026, 4, 1), null, "스타벅스 아메리카노", 0L, 0L),
-                TransactionEntity(2L, TransactionType.EXPENSE, 9000L, null, 1L, null, null, LocalDate.of(2026, 4, 2), null, "김밥천국", 0L, 0L),
+                TransactionEntity(1L, TransactionType.EXPENSE, 4500L, null, 1L, null, null, LocalDate(2026, 4, 1), null, "스타벅스 아메리카노", 0L, 0L),
+                TransactionEntity(2L, TransactionType.EXPENSE, 9000L, null, 1L, null, null, LocalDate(2026, 4, 2), null, "김밥천국", 0L, 0L),
             )
         )
-        val vm = SearchViewModel(TransactionRepository(dao, fakeContext()))
+        val vm = SearchViewModel(TransactionRepository(dao))
 
         vm.testWithInternalState(this) {
             runOnCreate()

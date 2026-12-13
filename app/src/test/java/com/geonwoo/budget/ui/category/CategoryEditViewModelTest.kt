@@ -1,7 +1,8 @@
 package com.geonwoo.budget.ui.category
 
 import androidx.lifecycle.SavedStateHandle
-import com.geonwoo.budget.R
+import budget.shared.generated.resources.Res
+import budget.shared.generated.resources.cat_msg_enter_name
 import com.geonwoo.budget.data.local.dao.CategoryDao
 import com.geonwoo.budget.data.local.entity.CategoryEntity
 import com.geonwoo.budget.data.repository.CategoryRepository
@@ -65,7 +66,7 @@ class CategoryEditViewModelTest {
 
         vm.testWithInternalState(this) {
             containerHost.onAction(CategoryEditAction.Save)
-            expectSideEffect(CategoryEditEvent.Message(UiText.Res(R.string.cat_msg_enter_name)))
+            expectSideEffect(CategoryEditEvent.Message(UiText.Res(Res.string.cat_msg_enter_name)))
         }
         assertEquals(0, dao.count())
     }

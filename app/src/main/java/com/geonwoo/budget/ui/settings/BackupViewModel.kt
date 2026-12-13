@@ -3,7 +3,13 @@ package com.geonwoo.budget.ui.settings
 import android.net.Uri
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
-import com.geonwoo.budget.R
+import budget.shared.generated.resources.Res
+import budget.shared.generated.resources.backup_msg_backup_failed
+import budget.shared.generated.resources.backup_msg_csv_exported
+import budget.shared.generated.resources.backup_msg_csv_failed
+import budget.shared.generated.resources.backup_msg_exported
+import budget.shared.generated.resources.backup_msg_restore_failed
+import budget.shared.generated.resources.backup_msg_restored
 import com.geonwoo.budget.data.backup.BackupRepository
 import com.geonwoo.budget.ui.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -40,12 +46,12 @@ class BackupViewModel @Inject constructor(
                 val r = repo.export(action.uri)
                 reduce { state.copy(busy = false) }
                 r.fold(
-                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage(UiText.Res(R.string.backup_msg_exported, count))) },
+                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage(UiText.Res(Res.string.backup_msg_exported, count))) },
                     onFailure = { e ->
                         postSideEffect(
                             BackupEvent.ShowMessage(
-                                if (e.message != null) UiText.Res(R.string.backup_msg_backup_failed, e.message!!)
-                                else UiText.Res(R.string.backup_msg_backup_failed, "")
+                                if (e.message != null) UiText.Res(Res.string.backup_msg_backup_failed, e.message!!)
+                                else UiText.Res(Res.string.backup_msg_backup_failed, "")
                             )
                         )
                     }
@@ -56,11 +62,11 @@ class BackupViewModel @Inject constructor(
                 val r = repo.exportCsv(action.uri)
                 reduce { state.copy(busy = false) }
                 r.fold(
-                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage(UiText.Res(R.string.backup_msg_csv_exported, count))) },
+                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage(UiText.Res(Res.string.backup_msg_csv_exported, count))) },
                     onFailure = { e ->
                         postSideEffect(
                             BackupEvent.ShowMessage(
-                                UiText.Res(R.string.backup_msg_csv_failed, e.message ?: "")
+                                UiText.Res(Res.string.backup_msg_csv_failed, e.message ?: "")
                             )
                         )
                     }
@@ -71,11 +77,11 @@ class BackupViewModel @Inject constructor(
                 val r = repo.import(action.uri)
                 reduce { state.copy(busy = false) }
                 r.fold(
-                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage(UiText.Res(R.string.backup_msg_restored, count))) },
+                    onSuccess = { count -> postSideEffect(BackupEvent.ShowMessage(UiText.Res(Res.string.backup_msg_restored, count))) },
                     onFailure = { e ->
                         postSideEffect(
                             BackupEvent.ShowMessage(
-                                UiText.Res(R.string.backup_msg_restore_failed, e.message ?: "")
+                                UiText.Res(Res.string.backup_msg_restore_failed, e.message ?: "")
                             )
                         )
                     }

@@ -2,7 +2,10 @@ package com.geonwoo.budget.ui.lock
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
-import com.geonwoo.budget.R
+import budget.shared.generated.resources.Res
+import budget.shared.generated.resources.security_msg_lock_disabled
+import budget.shared.generated.resources.security_msg_pin_mismatch
+import budget.shared.generated.resources.security_msg_pin_set
 import com.geonwoo.budget.data.datastore.AppSettingsStore
 import com.geonwoo.budget.data.security.PinHasher
 import com.geonwoo.budget.ui.util.UiText
@@ -71,14 +74,14 @@ class SecurityViewModel @Inject constructor(
                         }
                         SetupStep.CONFIRM -> {
                             if (nextPin != firstPin) {
-                                postSideEffect(SecurityEvent.ShowMessage(UiText.Res(R.string.security_msg_pin_mismatch)))
+                                postSideEffect(SecurityEvent.ShowMessage(UiText.Res(Res.string.security_msg_pin_mismatch)))
                                 firstPin = null
                                 reduce { state.copy(pin = "", step = SetupStep.ENTER_NEW) }
                             } else {
                                 val salt = PinHasher.newSalt()
                                 val hash = PinHasher.hash(nextPin, salt)
                                 store.setPin(hash, PinHasher.encodeSalt(salt))
-                                postSideEffect(SecurityEvent.ShowMessage(UiText.Res(R.string.security_msg_pin_set)))
+                                postSideEffect(SecurityEvent.ShowMessage(UiText.Res(Res.string.security_msg_pin_set)))
                                 firstPin = null
                                 reduce { state.copy(pin = "", step = SetupStep.ENTER_NEW) }
                             }
@@ -97,7 +100,7 @@ class SecurityViewModel @Inject constructor(
             }
             SecurityAction.Disable -> {
                 store.clearPin()
-                postSideEffect(SecurityEvent.ShowMessage(UiText.Res(R.string.security_msg_lock_disabled)))
+                postSideEffect(SecurityEvent.ShowMessage(UiText.Res(Res.string.security_msg_lock_disabled)))
             }
         }
     }

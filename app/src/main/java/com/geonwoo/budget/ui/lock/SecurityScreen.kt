@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.orbitmvi.orbit.compose.collectAsState
 import androidx.compose.ui.platform.LocalContext
-import com.geonwoo.budget.ui.util.asString
+import com.geonwoo.budget.ui.util.resolveString
 import org.orbitmvi.orbit.compose.collectSideEffect
 import com.geonwoo.budget.data.security.BiometricAuthHelper
 
@@ -67,7 +67,7 @@ fun SecurityScreen(
 
     vm.collectSideEffect { event ->
         when (event) {
-            is SecurityEvent.ShowMessage -> snackbar.showSnackbar(event.message.asString(context))
+            is SecurityEvent.ShowMessage -> snackbar.showSnackbar(event.message.resolveString())
         }
     }
 

@@ -27,7 +27,10 @@ import com.geonwoo.budget.data.datastore.AppSettings
 import com.geonwoo.budget.data.datastore.AppSettingsStore
 import com.geonwoo.budget.data.datastore.ThemeMode
 import com.geonwoo.budget.ui.lock.LockScreen
+import com.geonwoo.budget.ui.lock.SecurityScreen
 import com.geonwoo.budget.ui.nav.AppNav
+import com.geonwoo.budget.ui.notification.NotificationInboxScreen
+import com.geonwoo.budget.ui.settings.BackupScreen
 import com.geonwoo.budget.ui.theme.BudgetBookTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -126,7 +129,10 @@ class MainActivity : AppCompatActivity() {
                         val quickType by quickTxTypeState
                         AppNav(
                             quickTxType = quickType,
-                            onQuickTxHandled = { quickTxTypeState.value = null }
+                            onQuickTxHandled = { quickTxTypeState.value = null },
+                            notificationsScreen = { NotificationInboxScreen(onBack = it) },
+                            backupScreen = { BackupScreen(onBack = it) },
+                            securityScreen = { SecurityScreen(onBack = it) },
                         )
                     }
                 }

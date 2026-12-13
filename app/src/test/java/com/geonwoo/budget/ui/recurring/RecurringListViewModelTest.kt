@@ -11,7 +11,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 import org.orbitmvi.orbit.test.testWithInternalState
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
 
 class RecurringListViewModelTest {
 
@@ -30,9 +30,9 @@ class RecurringListViewModelTest {
                     frequency = Frequency.MONTHLY,
                     intervalCount = 1,
                     dayOfMonthOrWeek = 15,
-                    startDate = LocalDate.of(2026, 1, 15),
+                    startDate = LocalDate(2026, 1, 15),
                     endDate = null,
-                    nextDueDate = LocalDate.of(2026, 2, 15),
+                    nextDueDate = LocalDate(2026, 2, 15),
                     isActive = true,
                 )
             )

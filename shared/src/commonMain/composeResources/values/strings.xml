@@ -1,0 +1,296 @@
+<resources>
+    <string name="app_name">Budget</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="add">Add</string>
+    <string name="edit">Edit</string>
+    <string name="done">Done</string>
+    <string name="all">All</string>
+    <string name="none">None</string>
+    <string name="refresh">Refresh</string>
+    <string name="uncategorized">Uncategorized</string>
+    <string name="no_account">No account</string>
+    <string name="select_please">Select</string>
+    <string name="amount_won">₩%1$s</string>
+    <string name="amount_won_signed_plus">+₩%1$s</string>
+    <string name="amount_won_signed_minus">-₩%1$s</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_accounts">Accounts</string>
+    <string name="nav_more">More</string>
+
+    <!-- Scopes & Types -->
+    <string name="scope_allowance">Allowance</string>
+    <string name="scope_living">Living</string>
+    <string name="scope_all">All</string>
+
+    <string name="tx_expense">Expense</string>
+    <string name="tx_income">Income</string>
+    <string name="tx_transfer">Transfer</string>
+
+    <string name="account_type_cash">Cash</string>
+    <string name="account_type_card">Card</string>
+    <string name="account_type_bank">Bank</string>
+    <string name="account_type_savings">Savings</string>
+    <string name="account_type_investment">Investment</string>
+    <string name="account_type_other">Other</string>
+
+    <!-- Home -->
+    <string name="home_title">Budget</string>
+    <string name="home_search_cd">Search</string>
+    <string name="home_income">Income</string>
+    <string name="home_expense">Expense</string>
+    <string name="home_balance">Net</string>
+    <string name="home_empty">No transactions this month</string>
+    <string name="home_living_pace_title">Living Expense Pace</string>
+    <string name="home_living_pace_week">This week\'s living</string>
+    <string name="home_living_pace_over">Over living budget by ₩%1$s</string>
+    <string name="home_living_pace_daily_detail">%1$d days left · ₩%2$s/day (₩%3$s left)</string>
+    <string name="home_living_pace_no_budget">Set a living budget to see daily targets</string>
+    <string name="home_reminders_title">Upcoming</string>
+    <string name="home_reminder_today">Today</string>
+    <string name="home_reminder_days_left">In %1$d days</string>
+    <string name="home_card_billing_title">%1$s due</string>
+    <string name="home_card_billing_subtitle">Est. ₩%1$s</string>
+    <string name="home_recurring_default_title">Recurring</string>
+    <string name="home_recurring_subtitle">₩%1$s scheduled</string>
+
+    <!-- Transaction Edit -->
+    <string name="tx_add_title">Add Transaction</string>
+    <string name="tx_edit_title">Edit Transaction</string>
+    <string name="tx_amount_label">Amount (KRW)</string>
+    <string name="tx_category_label">Category</string>
+    <string name="tx_account_label">Account</string>
+    <string name="tx_from_account_label">From Account</string>
+    <string name="tx_to_account_label">To Account</string>
+    <string name="tx_date_label">Date</string>
+    <string name="tx_time_label">Time</string>
+    <string name="tx_time_none">Not set</string>
+    <string name="tx_memo_label">Memo</string>
+    <string name="tx_memo_placeholder">Optional note</string>
+    <string name="tx_msg_invalid_amount">Please enter an amount greater than 0</string>
+    <string name="tx_msg_select_category">Please select a category</string>
+    <string name="tx_msg_select_account">Please select an account</string>
+    <string name="tx_msg_select_transfer_accounts">Please select both accounts</string>
+    <string name="tx_msg_same_transfer_accounts">From and To accounts must be different</string>
+
+    <!-- Calendar -->
+    <string name="cal_title">Calendar</string>
+    <string name="cal_balance_as_of">Balance as of %1$s</string>
+    <string name="cal_verified">Verified</string>
+    <string name="cal_verify_balance">Verify</string>
+    <string name="cal_reconcile_title">Balance Check (%1$s)</string>
+    <string name="cal_reconcile_book_balance">Book balance: ₩%1$s</string>
+    <string name="cal_reconcile_match">Matches actual balance (Verified)</string>
+    <string name="cal_reconcile_cant_find">Can\'t find missing transaction (Adjust difference)</string>
+    <string name="cal_reconcile_hint">We recommend finding and adding missing transactions first. Use manual adjustment only as a last resort.</string>
+    <string name="cal_reconcile_actual_label">Actual bank/cash balance (KRW)</string>
+    <string name="cal_reconcile_diff_zero">Matches book balance (no adjustment needed)</string>
+    <string name="cal_reconcile_diff_plus">Difference +₩%1$s → Adds an income adjustment</string>
+    <string name="cal_reconcile_diff_minus">Difference -₩%1$s → Adds an expense adjustment</string>
+    <string name="cal_reconcile_submit">Add adjustment &amp; verify</string>
+    <string name="cal_reconcile_memo">Balance adjustment</string>
+    <string name="cal_add_tx">Add transaction</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_total_expense">Total Expense</string>
+    <string name="stats_total_income">Total Income</string>
+    <string name="stats_category_breakdown">By Category</string>
+    <string name="stats_empty">No data for this month</string>
+
+    <!-- Search -->
+    <string name="search_title">Search</string>
+    <string name="search_placeholder">Memo, category, account, amount</string>
+    <string name="search_empty">No matching transactions</string>
+
+    <!-- Accounts -->
+    <string name="acc_title">Accounts</string>
+    <string name="acc_net_worth">Net Worth</string>
+    <string name="acc_cash_assets">Cash Assets</string>
+    <string name="acc_card_debt">Card Debt</string>
+    <string name="acc_month_income">Monthly Income</string>
+    <string name="acc_month_expense">Monthly Expense</string>
+    <string name="acc_add_title">Add Account</string>
+    <string name="acc_edit_title">Edit Account</string>
+    <string name="acc_name_label">Account Name</string>
+    <string name="acc_type_label">Type</string>
+    <string name="acc_initial_balance_label">Initial Balance (KRW)</string>
+    <string name="acc_scope_label">Ledger Scope</string>
+    <string name="acc_billing_day_label">Billing Day (1-31)</string>
+    <string name="acc_monthly_target_label">Monthly Target (KRW)</string>
+    <string name="acc_linked_account_label">Linked Bank Account</string>
+    <string name="acc_color_label">Color</string>
+    <string name="acc_icon_label">Icon</string>
+    <string name="acc_detail_title">Account Details</string>
+    <string name="acc_msg_enter_name">Please enter a name</string>
+
+    <!-- Budgets -->
+    <string name="budget_title">Budgets</string>
+    <string name="budget_copy_prev">Copy Last Month</string>
+    <string name="budget_total">Total Budget</string>
+    <string name="budget_spent">Spent</string>
+    <string name="budget_remaining">Remaining</string>
+    <string name="budget_over">Over</string>
+    <string name="budget_empty">No budgets set</string>
+    <string name="budget_add_title">Add Budget</string>
+    <string name="budget_edit_title">Edit Budget</string>
+    <string name="budget_amount_label">Budget Amount (KRW)</string>
+    <string name="budget_apply_all">Apply every month</string>
+    <string name="budget_apply_all_desc">Applies to all months.</string>
+    <string name="budget_apply_month_desc">Applies only to %1$s.</string>
+    <string name="budget_category_label">Category</string>
+    <string name="budget_msg_enter_amount">Please enter an amount</string>
+    <string name="budget_msg_copied">Copied %1$d budget(s) from last month</string>
+    <string name="budget_msg_nothing_to_copy">No budgets to copy from last month</string>
+
+    <!-- Categories -->
+    <string name="cat_title">Categories</string>
+    <string name="cat_add_title">Add Category</string>
+    <string name="cat_edit_title">Edit Category</string>
+    <string name="cat_name_label">Category Name</string>
+    <string name="cat_type_label">Type</string>
+    <string name="cat_color_label">Color</string>
+    <string name="cat_icon_label">Icon</string>
+    <string name="cat_msg_enter_name">Please enter a name</string>
+    <string name="cat_msg_cannot_delete_default">Default categories cannot be deleted</string>
+    <string name="cat_msg_cannot_delete">Cannot delete this category</string>
+    <string name="cat_default_badge">Default</string>
+    <string name="cat_empty">No categories yet. Tap + to add one.</string>
+    <string name="cat_reorder_save">Save order</string>
+    <string name="cat_reorder_edit">Edit order</string>
+
+    <!-- Recurring -->
+    <string name="rec_title">Recurring</string>
+    <string name="rec_empty">No recurring rules set</string>
+    <string name="rec_add_title">Add Recurring</string>
+    <string name="rec_edit_title">Edit Recurring</string>
+    <string name="rec_freq_daily">Daily</string>
+    <string name="rec_freq_weekly">Weekly</string>
+    <string name="rec_freq_monthly">Monthly</string>
+    <string name="rec_freq_yearly">Yearly</string>
+    <string name="rec_next_date">Next %1$s</string>
+    <string name="rec_msg_enter_amount">Please enter an amount</string>
+    <string name="rec_msg_select_account">Please select an account</string>
+
+    <!-- More & Settings -->
+    <string name="more_title">More</string>
+    <string name="more_section_manage">Management</string>
+    <string name="more_section_app">Data &amp; App Settings</string>
+    <string name="more_categories">Categories</string>
+    <string name="more_categories_sub">%1$d categories</string>
+    <string name="more_budgets">Budgets</string>
+    <string name="more_budgets_sub">Allowance &amp; living goals</string>
+    <string name="more_recurring">Recurring</string>
+    <string name="more_recurring_sub">%1$d active</string>
+    <string name="more_notifications">Notifications</string>
+    <string name="more_notifications_pending">%1$d pending</string>
+    <string name="more_notifications_sub">Auto-capture payments</string>
+    <string name="more_backup">Backup &amp; Export</string>
+    <string name="more_backup_sub">JSON full backup · Excel CSV</string>
+    <string name="more_security">App Lock</string>
+    <string name="more_security_sub">PIN &amp; biometrics</string>
+    <string name="more_lock_on">On</string>
+    <string name="more_lock_off">Off</string>
+    <string name="more_theme">Theme &amp; Language</string>
+    <string name="more_living_tab">Show Living Tab</string>
+    <string name="more_living_tab_sub">Show Living tab in Home, Calendar, Stats, and Budgets</string>
+    <string name="more_hero_title">My Budget</string>
+    <string name="more_hero_accounts">Managing %1$d accounts</string>
+    <string name="more_hero_net_worth">Current Net Worth</string>
+
+    <!-- Theme & Language -->
+    <string name="theme_title">Theme &amp; Language</string>
+    <string name="theme_mode_label">Theme Mode</string>
+    <string name="theme_system">System Default</string>
+    <string name="theme_system_desc">Follows your device dark mode setting</string>
+    <string name="theme_light">Light Mode</string>
+    <string name="theme_light_desc">Always use light theme</string>
+    <string name="theme_dark">Dark Mode</string>
+    <string name="theme_dark_desc">Always use dark theme</string>
+    <string name="theme_palette_label">Accent Color</string>
+    <string name="theme_language_label">Language</string>
+    <string name="lang_system">System Default</string>
+    <string name="lang_ko">한국어</string>
+    <string name="lang_en">English</string>
+    <string name="palette_blue">Airy Blue</string>
+    <string name="palette_teal">Mint Teal</string>
+    <string name="palette_indigo">Indigo</string>
+    <string name="palette_emerald">Forest</string>
+    <string name="palette_coral">Warm Coral</string>
+    <string name="palette_mono">Mono</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Backup &amp; Restore</string>
+    <string name="backup_desc">Export all data to a JSON file or restore from one.\nRestoring will overwrite all current data.</string>
+    <string name="backup_export_json">Backup (JSON)</string>
+    <string name="backup_export_csv">Export for Excel (CSV)</string>
+    <string name="backup_restore">Restore</string>
+    <string name="backup_csv_header">Date,Type,Category,Account,To Account,Amount,Memo</string>
+    <string name="backup_err_open_out">Unable to open output stream</string>
+    <string name="backup_err_open_in">Unable to open input stream</string>
+    <string name="backup_msg_exported">Backed up %1$d transactions</string>
+    <string name="backup_msg_csv_exported">Exported %1$d transactions to CSV</string>
+    <string name="backup_msg_restored">Restored %1$d transactions</string>
+    <string name="backup_msg_failed">Operation failed: %1$s</string>
+
+    <!-- Security & Lock -->
+    <string name="security_title">Security &amp; Lock</string>
+    <string name="security_lock_enable">Enable App Lock</string>
+    <string name="security_biometric_enable">Use Biometrics</string>
+    <string name="security_change_pin">Change PIN</string>
+    <string name="lock_title">App Locked</string>
+    <string name="lock_enter_pin">Enter your PIN</string>
+    <string name="lock_wrong_pin">Incorrect PIN</string>
+    <string name="lock_biometric_title">Unlock</string>
+    <string name="lock_biometric_subtitle">Verify with biometrics</string>
+    <string name="lock_use_pin">Use PIN</string>
+
+    <!-- Notification Inbox -->
+    <string name="notif_title">Payment Notifications</string>
+    <string name="notif_permission_needed">Notification access is required to auto-capture payment alerts.</string>
+    <string name="notif_open_settings">Open Settings</string>
+    <string name="notif_empty">No pending notifications</string>
+    <string name="notif_register">Add</string>
+    <string name="notif_dismiss">Dismiss</string>
+
+    <!-- Widget -->
+    <string name="widget_refresh">↻ Refresh</string>
+    <string name="widget_assets">Assets</string>
+    <string name="widget_hide">Hide</string>
+    <string name="widget_show">Show</string>
+    <string name="widget_masked_amount">₩••••••</string>
+    <string name="widget_more_accounts">+%1$d more</string>
+    <string name="widget_quick_expense">+ Expense</string>
+    <string name="widget_quick_income">+ Income</string>
+
+    <!-- Extra ViewModel Messages -->
+    <string name="rec_msg_check_transfer_accounts">Please check transfer accounts</string>
+    <string name="stats_tab_expense">Expense</string>
+    <string name="stats_tab_income">Income</string>
+    <string name="stats_tab_asset">Assets</string>
+    <string name="stats_top_weekday">%1$s spending share: %2$d%%</string>
+    <string name="acc_msg_no_bank_for_card">No bank or cash account found for payment</string>
+    <string name="acc_card_payment_memo">%1$s card payment</string>
+    <string name="acc_msg_card_settled">Settled ₩%1$s card payment</string>
+    <string name="security_msg_pin_mismatch">PINs do not match</string>
+    <string name="security_msg_pin_set">PIN has been set</string>
+    <string name="security_msg_lock_disabled">App lock disabled</string>
+    <string name="backup_unknown_error">Unknown error</string>
+    <string name="backup_msg_backup_failed">Backup failed: %1$s</string>
+    <string name="backup_msg_csv_failed">CSV export failed: %1$s</string>
+    <string name="backup_msg_restore_failed">Restore failed: %1$s</string>
+    <string name="tx_split_tag">(Split)</string>
+    <string name="notif_msg_no_account">No active account to record transaction</string>
+    <string name="notif_msg_recorded">Recorded to Budget</string>
+    <string name="cal_msg_verified_until">Balance verified through %1$s</string>
+    <string name="cal_msg_adjusted_and_verified">Adjusted by ₩%1$s and verified</string>
+</resources>

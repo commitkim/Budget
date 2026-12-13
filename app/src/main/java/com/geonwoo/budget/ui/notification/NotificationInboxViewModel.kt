@@ -5,7 +5,9 @@ import android.content.Context
 import android.provider.Settings
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
-import com.geonwoo.budget.R
+import budget.shared.generated.resources.Res
+import budget.shared.generated.resources.notif_msg_no_account
+import budget.shared.generated.resources.notif_msg_recorded
 import com.geonwoo.budget.data.datastore.AppSettingsStore
 import com.geonwoo.budget.ui.util.UiText
 import com.geonwoo.budget.data.notification.PaymentNotificationListenerService
@@ -21,8 +23,9 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.first
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
-import java.time.Instant
-import java.time.ZoneId
+import kotlinx.datetime.Instant
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import javax.inject.Inject
 
 @Immutable
@@ -103,7 +106,7 @@ class NotificationInboxViewModel @Inject constructor(
             TransactionType.TRANSFER -> activeAccounts.firstOrNull()?.id
         }
         if (accountId == null) {
-            postSideEffect(NotificationInboxEvent.ShowMessage(UiText.Res(R.string.notif_msg_no_account)))
+            postSideEffect(NotificationInboxEvent.ShowMessage(UiText.Res(Res.string.notif_msg_no_account)))
             return
         }
         val typeCats = if (item.type == TransactionType.TRANSFER) {
@@ -112,9 +115,9 @@ class NotificationInboxViewModel @Inject constructor(
             categoryRepo.observeByType(item.type).first()
         }
         val matchedCategoryId = matchCategoryId(item.rawText, typeCats.map { it.id to it.name })
-        val date = Instant.ofEpochMilli(item.receivedAt)
-            .atZone(ZoneId.systemDefault())
-            .toLocalDate()
+        val date = Instant.fromEpochMilliseconds(item.receivedAt)
+            .toLocalDateTime(TimeZone.currentSystemDefault())
+            .date
         val now = System.currentTimeMillis()
         txRepo.add(
             Transaction(
@@ -133,7 +136,7 @@ class NotificationInboxViewModel @Inject constructor(
             )
         )
         store.remove(item.id)
-        postSideEffect(NotificationInboxEvent.ShowMessage(UiText.Res(R.string.notif_msg_recorded)))
+        postSideEffect(NotificationInboxEvent.ShowMessage(UiText.Res(Res.string.notif_msg_recorded)))
     }
 
     private fun matchCategoryId(text: String, categories: List<Pair<Long, String>>): Long? {

@@ -23,7 +23,7 @@ import io.mockk.mockk
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
 
 fun fakeContext(): Context {
     val ctx = mockk<Context>(relaxed = true)
@@ -156,7 +156,7 @@ class FakeRecurringRuleDao(initial: List<RecurringRuleEntity> = emptyList()) : R
     override suspend fun findById(id: Long): RecurringRuleEntity? = items.value.firstOrNull { it.id == id }
 
     override suspend fun findDue(until: LocalDate): List<RecurringRuleEntity> =
-        items.value.filter { it.isActive && !it.nextDueDate.isAfter(until) }
+        items.value.filter { it.isActive && it.nextDueDate <= until }
 
     override suspend fun insert(entity: RecurringRuleEntity): Long {
         val assigned = if (entity.id == 0L) entity.copy(id = nextId++) else entity
@@ -191,7 +191,7 @@ class FakeTransactionDao(
 
     override fun observeBetween(start: LocalDate, end: LocalDate): Flow<List<TransactionWithCategory>> =
         items.map { list ->
-            list.filter { !it.date.isBefore(start) && !it.date.isAfter(end) }
+            list.filter { it.date >= start && it.date <= end }
                 .sortedWith(compareByDescending<TransactionEntity> { it.date }.thenByDescending { it.time }.thenByDescending { it.id })
                 .map { it.withRelations() }
         }
@@ -201,7 +201,7 @@ class FakeTransactionDao(
 
     override fun observeTotalsByType(start: LocalDate, end: LocalDate): Flow<List<TypeTotal>> =
         items.map { list ->
-            list.filter { !it.date.isBefore(start) && !it.date.isAfter(end) }
+            list.filter { it.date >= start && it.date <= end }
                 .groupBy { it.type }
                 .map { (type, txs) -> TypeTotal(type, txs.sumOf { it.amount }) }
         }
@@ -209,7 +209,7 @@ class FakeTransactionDao(
     override fun observeCategoryTotals(start: LocalDate, end: LocalDate): Flow<List<CategoryTotal>> =
         items.map { list ->
             list.filter {
-                !it.date.isBefore(start) && !it.date.isAfter(end) &&
+                it.date >= start && it.date <= end &&
                     (it.type == TransactionType.INCOME || it.type == TransactionType.EXPENSE)
             }.groupBy { it.categoryId to it.type }
                 .map { (key, txs) ->
@@ -231,7 +231,7 @@ class FakeTransactionDao(
             list.filter {
                 it.accountId != null &&
                     (it.type == TransactionType.INCOME || it.type == TransactionType.EXPENSE) &&
-                    !it.date.isBefore(start) && !it.date.isAfter(end)
+                    it.date >= start && it.date <= end
             }.groupBy { it.accountId!! to it.type }
                 .map { (key, txs) -> AccountMonthTotal(key.first, key.second, txs.sumOf { it.amount }) }
         }
@@ -244,7 +244,7 @@ class FakeTransactionDao(
         items.map { list ->
             list.filter {
                 (it.accountId == accountId || it.toAccountId == accountId) &&
-                    !it.date.isBefore(start) && !it.date.isAfter(end)
+                    it.date >= start && it.date <= end
             }.sortedWith(compareByDescending<TransactionEntity> { it.date }.thenByDescending { it.time }.thenByDescending { it.id })
                 .map { it.withRelations() }
         }
@@ -252,7 +252,7 @@ class FakeTransactionDao(
     override fun observeDailyTotals(start: LocalDate, end: LocalDate): Flow<List<DailyTotal>> =
         items.map { list ->
             list.filter {
-                !it.date.isBefore(start) && !it.date.isAfter(end) &&
+                it.date >= start && it.date <= end &&
                     (it.type == TransactionType.INCOME || it.type == TransactionType.EXPENSE)
             }.groupBy { it.date to it.type }
                 .map { (key, txs) -> DailyTotal(key.first, key.second, txs.sumOf { it.amount }) }

@@ -1,6 +1,7 @@
 package com.geonwoo.budget.ui.budget
 
-import com.geonwoo.budget.R
+import budget.shared.generated.resources.Res
+import budget.shared.generated.resources.budget_msg_copied
 import com.geonwoo.budget.data.local.entity.AccountEntity
 import com.geonwoo.budget.data.local.entity.BudgetEntity
 import com.geonwoo.budget.data.local.entity.CategoryEntity
@@ -24,17 +25,15 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.orbitmvi.orbit.test.testWithInternalState
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.format.DateTimeFormatter
+import com.geonwoo.budget.util.YearMonth
 
 class BudgetListViewModelTest {
 
     @Test
     fun `computes total budget, category rows, and copies from previous month`() = runTest {
         val nowYm = YearMonth.now()
-        val prevYmStr = nowYm.minusMonths(1).format(DateTimeFormatter.ofPattern("yyyy-MM"))
-        val nowYmStr = nowYm.format(DateTimeFormatter.ofPattern("yyyy-MM"))
+        val prevYmStr = nowYm.minusMonths(1).formatIsoYm()
+        val nowYmStr = nowYm.formatIsoYm()
         val today = nowYm.atDay(1)
 
         val categories = listOf(
@@ -52,9 +51,9 @@ class BudgetListViewModelTest {
         )
         val ctx = fakeContext()
         val vm = BudgetListViewModel(
-            budgetRepo = BudgetRepository(FakeBudgetDao(budgets), ctx),
+            budgetRepo = BudgetRepository(FakeBudgetDao(budgets)),
             categoryRepo = CategoryRepository(FakeCategoryDao(categories)),
-            txRepo = TransactionRepository(FakeTransactionDao(txs, categories, accounts), ctx),
+            txRepo = TransactionRepository(FakeTransactionDao(txs, categories, accounts)),
             accountRepo = AccountRepository(FakeAccountDao(accounts)),
             ledgerScopeSelection = LedgerScopeSelection().apply { set(LedgerFilter.ALLOWANCE) },
         )
@@ -67,7 +66,7 @@ class BudgetListViewModelTest {
             assertEquals(30000L, state.totalSpent)
 
             containerHost.onAction(BudgetListAction.CopyFromPreviousMonth)
-            expectSideEffect(BudgetListEvent.ShowMessage(UiText.Res(R.string.budget_msg_copied, 1)))
+            expectSideEffect(BudgetListEvent.ShowMessage(UiText.Res(Res.string.budget_msg_copied, 1)))
             val afterCopy = awaitInternalState()
             assertEquals(200000L, afterCopy.totalBudget)
             cancelAndIgnoreRemainingItems()

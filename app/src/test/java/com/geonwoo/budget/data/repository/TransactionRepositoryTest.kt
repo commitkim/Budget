@@ -9,15 +9,15 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
 
 class TransactionRepositoryTest {
 
     @Test
     fun `add update search and delete transaction`() = runTest {
         val dao = FakeTransactionDao()
-        val repo = TransactionRepository(dao, fakeContext())
-        val today = LocalDate.of(2026, 5, 10)
+        val repo = TransactionRepository(dao)
+        val today = LocalDate(2026, 5, 10)
 
         val id = repo.add(
             Transaction(
@@ -49,8 +49,8 @@ class TransactionRepositoryTest {
     @Test
     fun `addTransfer and updateTransfer manage transfer transactions`() = runTest {
         val dao = FakeTransactionDao()
-        val repo = TransactionRepository(dao, fakeContext())
-        val date = LocalDate.of(2026, 5, 11)
+        val repo = TransactionRepository(dao)
+        val date = LocalDate(2026, 5, 11)
 
         val id = repo.addTransfer(50000L, fromAccountId = 1L, toAccountId = 2L, date = date, memo = "이체")
         val created = repo.findById(id)!!.transaction

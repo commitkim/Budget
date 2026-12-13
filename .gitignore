@@ -8,8 +8,12 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
+build/
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+xcuserdata/
+*.xcuserstate
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml

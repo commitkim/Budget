@@ -5,7 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.YearMonth
+import com.geonwoo.budget.util.YearMonth
 
 class DomainStateTest {
 
@@ -53,5 +53,20 @@ class DomainStateTest {
 
         selection.set(LedgerFilter.ALL)
         assertEquals(LedgerFilter.ALL, selection.flow.value)
+    }
+
+    @Test
+    fun `LedgerScopeSelection livingTabEnabled defaults to false and resets LIVING when disabled`() {
+        val selection = LedgerScopeSelection()
+        assertFalse(selection.livingTabEnabled.value)
+
+        selection.setLivingTabEnabled(true)
+        assertTrue(selection.livingTabEnabled.value)
+        selection.set(LedgerFilter.LIVING)
+        assertEquals(LedgerFilter.LIVING, selection.flow.value)
+
+        selection.setLivingTabEnabled(false)
+        assertFalse(selection.livingTabEnabled.value)
+        assertEquals(LedgerFilter.ALLOWANCE, selection.flow.value)
     }
 }

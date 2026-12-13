@@ -14,7 +14,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
 
 class ApplyRecurringUseCaseTest {
 
@@ -33,26 +33,26 @@ class ApplyRecurringUseCaseTest {
                     frequency = Frequency.MONTHLY,
                     intervalCount = 1,
                     dayOfMonthOrWeek = 1,
-                    startDate = LocalDate.of(2026, 1, 1),
-                    endDate = LocalDate.of(2026, 3, 1),
-                    nextDueDate = LocalDate.of(2026, 1, 1),
+                    startDate = LocalDate(2026, 1, 1),
+                    endDate = LocalDate(2026, 3, 1),
+                    nextDueDate = LocalDate(2026, 1, 1),
                     isActive = true
                 )
             )
         )
         val txDao = FakeTransactionDao()
         val recurringRepo = RecurringRepository(ruleDao)
-        val txRepo = TransactionRepository(txDao, fakeContext())
+        val txRepo = TransactionRepository(txDao)
         val useCase = ApplyRecurringUseCase(recurringRepo, txRepo)
 
-        val count = useCase(today = LocalDate.of(2026, 3, 15))
+        val count = useCase(today = LocalDate(2026, 3, 15))
         assertEquals(3, count)
 
-        val txs = txRepo.observeBetween(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 31)).first()
+        val txs = txRepo.observeBetween(LocalDate(2026, 1, 1), LocalDate(2026, 12, 31)).first()
         assertEquals(3, txs.size)
 
         val updatedRule = recurringRepo.findById(1L)!!
-        assertEquals(LocalDate.of(2026, 4, 1), updatedRule.nextDueDate)
+        assertEquals(LocalDate(2026, 4, 1), updatedRule.nextDueDate)
         assertFalse(updatedRule.isActive)
     }
 
@@ -71,19 +71,19 @@ class ApplyRecurringUseCaseTest {
                     frequency = Frequency.MONTHLY,
                     intervalCount = 1,
                     dayOfMonthOrWeek = 10,
-                    startDate = LocalDate.of(2026, 5, 10),
+                    startDate = LocalDate(2026, 5, 10),
                     endDate = null,
-                    nextDueDate = LocalDate.of(2026, 5, 10),
+                    nextDueDate = LocalDate(2026, 5, 10),
                     isActive = true
                 )
             )
         )
         val txDao = FakeTransactionDao()
         val recurringRepo = RecurringRepository(ruleDao)
-        val txRepo = TransactionRepository(txDao, fakeContext())
+        val txRepo = TransactionRepository(txDao)
         val useCase = ApplyRecurringUseCase(recurringRepo, txRepo)
 
-        val count = useCase(today = LocalDate.of(2026, 5, 10))
+        val count = useCase(today = LocalDate(2026, 5, 10))
         assertEquals(1, count)
 
         val tx = txDao.items.value.single()
@@ -92,7 +92,7 @@ class ApplyRecurringUseCaseTest {
         assertEquals(2L, tx.toAccountId)
 
         val updatedRule = recurringRepo.findById(2L)!!
-        assertEquals(LocalDate.of(2026, 6, 10), updatedRule.nextDueDate)
+        assertEquals(LocalDate(2026, 6, 10), updatedRule.nextDueDate)
         assertTrue(updatedRule.isActive)
     }
 }

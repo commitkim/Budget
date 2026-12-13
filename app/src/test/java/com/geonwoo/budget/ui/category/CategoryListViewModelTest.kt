@@ -1,6 +1,7 @@
 package com.geonwoo.budget.ui.category
 
-import com.geonwoo.budget.R
+import budget.shared.generated.resources.Res
+import budget.shared.generated.resources.cat_msg_cannot_delete_default
 import com.geonwoo.budget.data.local.entity.CategoryEntity
 import com.geonwoo.budget.data.repository.CategoryRepository
 import com.geonwoo.budget.domain.model.TransactionType
@@ -31,7 +32,7 @@ class CategoryListViewModelTest {
             assertEquals(2, loaded.categories.size)
 
             containerHost.onAction(CategoryListAction.Delete(loaded.categories[0]))
-            expectSideEffect(CategoryListEvent.Message(UiText.Res(R.string.cat_msg_cannot_delete_default)))
+            expectSideEffect(CategoryListEvent.Message(UiText.Res(Res.string.cat_msg_cannot_delete_default)))
 
             containerHost.onAction(CategoryListAction.Delete(loaded.categories[1]))
             val afterDelete = awaitInternalState()

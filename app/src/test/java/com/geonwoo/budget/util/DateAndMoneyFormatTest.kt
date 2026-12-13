@@ -4,9 +4,9 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
-import java.time.DayOfWeek
-import java.time.LocalDate
-import java.time.YearMonth
+import com.geonwoo.budget.util.YearMonth
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
 import java.util.Locale
 
 class DateAndMoneyFormatTest {
@@ -32,7 +32,7 @@ class DateAndMoneyFormatTest {
 
     @Test
     fun `formatMd and formatIso format dates in Korean and English`() {
-        val date = LocalDate.of(2026, 12, 5)
+        val date = LocalDate(2026, 12, 5)
         Locale.setDefault(Locale.KOREA)
         assertEquals("12월 5일", date.formatMd())
         assertEquals("12월 5일", formatMd(date))
@@ -47,7 +47,7 @@ class DateAndMoneyFormatTest {
 
     @Test
     fun `dayOfWeekShortKo returns localized short weekday`() {
-        val saturday = LocalDate.of(2026, 12, 12)
+        val saturday = LocalDate(2026, 12, 12)
         Locale.setDefault(Locale.KOREA)
         assertEquals("토", saturday.dayOfWeekShortKo())
         assertEquals("토", dayOfWeekShortKo(saturday))
@@ -59,11 +59,11 @@ class DateAndMoneyFormatTest {
     @Test
     fun `range returns first and last day of month including leap year`() {
         val febLeap = YearMonth.of(2024, 2)
-        assertEquals(LocalDate.of(2024, 2, 1) to LocalDate.of(2024, 2, 29), febLeap.range())
-        assertEquals(LocalDate.of(2024, 2, 1) to LocalDate.of(2024, 2, 29), range(febLeap))
+        assertEquals(LocalDate(2024, 2, 1) to LocalDate(2024, 2, 29), febLeap.range())
+        assertEquals(LocalDate(2024, 2, 1) to LocalDate(2024, 2, 29), range(febLeap))
 
         val febCommon = YearMonth.of(2025, 2)
-        assertEquals(LocalDate.of(2025, 2, 1) to LocalDate.of(2025, 2, 28), febCommon.range())
+        assertEquals(LocalDate(2025, 2, 1) to LocalDate(2025, 2, 28), febCommon.range())
     }
 
     @Test

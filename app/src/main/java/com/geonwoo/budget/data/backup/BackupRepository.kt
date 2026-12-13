@@ -21,8 +21,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
-import java.time.LocalDate
-import java.time.LocalTime
+import com.geonwoo.budget.util.localDateFromEpochDay
+import com.geonwoo.budget.util.localTimeFromSecondOfDay
+import com.geonwoo.budget.util.toEpochDayLong
+import kotlinx.datetime.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -38,7 +40,7 @@ class BackupRepository @Inject constructor(
             val categories = db.categoryDao().observeAll().first()
             val accounts = db.accountDao().observeAll().first()
             val transactions = db.transactionDao()
-                .observeBetween(LocalDate.MIN, LocalDate.MAX)
+                .observeBetween(LocalDate(-99999, 1, 1), LocalDate(99999, 12, 31))
                 .first()
                 .map { it.transaction }
             val budgets = db.budgetDao().observeAll().first()
@@ -135,7 +137,7 @@ class BackupRepository @Inject constructor(
         putOpt("accountId", t.accountId)
         putOpt("toAccountId", t.toAccountId)
         putOpt("transferGroupId", t.transferGroupId)
-        put("date", t.date.toEpochDay())
+        put("date", t.date.toEpochDayLong())
         putOpt("time", t.time?.toSecondOfDay())
         put("memo", t.memo)
         put("createdAt", t.createdAt)
@@ -161,9 +163,9 @@ class BackupRepository @Inject constructor(
         put("frequency", r.frequency.name)
         put("intervalCount", r.intervalCount)
         putOpt("dayOfMonthOrWeek", r.dayOfMonthOrWeek)
-        put("startDate", r.startDate.toEpochDay())
-        putOpt("endDate", r.endDate?.toEpochDay())
-        put("nextDueDate", r.nextDueDate.toEpochDay())
+        put("startDate", r.startDate.toEpochDayLong())
+        putOpt("endDate", r.endDate?.toEpochDayLong())
+        put("nextDueDate", r.nextDueDate.toEpochDayLong())
         put("isActive", r.isActive)
     }
 
@@ -208,8 +210,8 @@ class BackupRepository @Inject constructor(
             accountId = o.optLongOrNull("accountId"),
             toAccountId = o.optLongOrNull("toAccountId"),
             transferGroupId = transferGroupId,
-            date = LocalDate.ofEpochDay(o.getLong("date")),
-            time = timeSeconds?.let { LocalTime.ofSecondOfDay(it.toLong()) },
+            date = localDateFromEpochDay(o.getLong("date")),
+            time = timeSeconds?.let { localTimeFromSecondOfDay(it) },
             memo = o.optString("memo", ""),
             createdAt = o.getLong("createdAt"),
             updatedAt = o.getLong("updatedAt")
@@ -238,9 +240,9 @@ class BackupRepository @Inject constructor(
             frequency = Frequency.valueOf(o.getString("frequency")),
             intervalCount = o.getInt("intervalCount"),
             dayOfMonthOrWeek = o.optIntOrNull("dayOfMonthOrWeek"),
-            startDate = LocalDate.ofEpochDay(o.getLong("startDate")),
-            endDate = endEpochDay?.let { LocalDate.ofEpochDay(it) },
-            nextDueDate = LocalDate.ofEpochDay(o.getLong("nextDueDate")),
+            startDate = localDateFromEpochDay(o.getLong("startDate")),
+            endDate = endEpochDay?.let { localDateFromEpochDay(it) },
+            nextDueDate = localDateFromEpochDay(o.getLong("nextDueDate")),
             isActive = o.getBoolean("isActive")
         )
     }
@@ -250,7 +252,7 @@ class BackupRepository @Inject constructor(
             val categories = db.categoryDao().observeAll().first().associateBy { it.id }
             val accounts = db.accountDao().observeAll().first().associateBy { it.id }
             val transactions = db.transactionDao()
-                .observeBetween(LocalDate.MIN, LocalDate.MAX)
+                .observeBetween(LocalDate(-99999, 1, 1), LocalDate(99999, 12, 31))
                 .first()
                 .map { it.transaction }
                 .sortedByDescending { it.date }

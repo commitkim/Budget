@@ -22,7 +22,7 @@ class BudgetRepositoryTest {
                 BudgetEntity(4L, 10L, "2026-04", 200000L, LedgerScope.ALLOWANCE)
             )
         )
-        val repo = BudgetRepository(dao, fakeContext())
+        val repo = BudgetRepository(dao)
 
         // Copy only ALLOWANCE budgets from 2026-03 to 2026-04 (categoryId 10 already exists in 2026-04)
         val copied = repo.copyFromMonth("2026-03", "2026-04", LedgerScope.ALLOWANCE)

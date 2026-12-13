@@ -12,7 +12,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDate
+import com.geonwoo.budget.util.todayNow
 
 class AccountRepositoryTest {
 
@@ -44,9 +44,9 @@ class AccountRepositoryTest {
     fun `observeWithBalances computes income expense and transfer`() = runTest {
         val txFlow = MutableStateFlow(
             listOf(
-                TransactionEntity(1L, TransactionType.INCOME, 5000L, null, 1L, null, null, LocalDate.now(), null, "", 0L, 0L),
-                TransactionEntity(2L, TransactionType.EXPENSE, 2000L, null, 1L, null, null, LocalDate.now(), null, "", 0L, 0L),
-                TransactionEntity(3L, TransactionType.TRANSFER, 3000L, null, 1L, 2L, null, LocalDate.now(), null, "", 0L, 0L)
+                TransactionEntity(1L, TransactionType.INCOME, 5000L, null, 1L, null, null, todayNow(), null, "", 0L, 0L),
+                TransactionEntity(2L, TransactionType.EXPENSE, 2000L, null, 1L, null, null, todayNow(), null, "", 0L, 0L),
+                TransactionEntity(3L, TransactionType.TRANSFER, 3000L, null, 1L, 2L, null, todayNow(), null, "", 0L, 0L)
             )
         )
         val dao = FakeAccountDao(

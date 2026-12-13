@@ -201,6 +201,8 @@
     <string name="more_lock_on">켜짐</string>
     <string name="more_lock_off">꺼짐</string>
     <string name="more_theme">테마 및 언어</string>
+    <string name="more_living_tab">생활비 탭 사용</string>
+    <string name="more_living_tab_sub">홈·달력·통계·예산에 생활비 탭 표시</string>
     <string name="more_hero_title">내 가계부</string>
     <string name="more_hero_accounts">계좌 %1$d개 관리 중</string>
     <string name="more_hero_net_worth">현재 순자산</string>

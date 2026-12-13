@@ -9,7 +9,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
 
 class RecurringRepositoryTest {
 
@@ -18,7 +18,7 @@ class RecurringRepositoryTest {
         frequency: Frequency = Frequency.MONTHLY,
         intervalCount: Int = 1,
         dayOfMonthOrWeek: Int? = null,
-        nextDueDate: LocalDate = LocalDate.of(2026, 1, 31)
+        nextDueDate: LocalDate = LocalDate(2026, 1, 31)
     ) = RecurringRule(
         id = id,
         type = TransactionType.EXPENSE,
@@ -41,19 +41,19 @@ class RecurringRepositoryTest {
         val repo = RecurringRepository(FakeRecurringRuleDao())
 
         assertEquals(
-            LocalDate.of(2026, 2, 2),
+            LocalDate(2026, 2, 2),
             repo.nextDueDate(sampleRule(frequency = Frequency.DAILY, intervalCount = 2))
         )
         assertEquals(
-            LocalDate.of(2026, 2, 7),
+            LocalDate(2026, 2, 7),
             repo.nextDueDate(sampleRule(frequency = Frequency.WEEKLY, intervalCount = 1))
         )
         assertEquals(
-            LocalDate.of(2026, 2, 28),
+            LocalDate(2026, 2, 28),
             repo.nextDueDate(sampleRule(frequency = Frequency.MONTHLY, dayOfMonthOrWeek = 31))
         )
         assertEquals(
-            LocalDate.of(2027, 1, 31),
+            LocalDate(2027, 1, 31),
             repo.nextDueDate(sampleRule(frequency = Frequency.YEARLY, intervalCount = 1))
         )
     }
@@ -68,8 +68,8 @@ class RecurringRepositoryTest {
         repo.upsert(existing.copy(memo = "수정됨"))
         assertEquals("수정됨", repo.findById(id)?.memo)
 
-        assertEquals(1, repo.findDue(LocalDate.of(2026, 1, 31)).size)
-        assertEquals(0, repo.findDue(LocalDate.of(2026, 1, 30)).size)
+        assertEquals(1, repo.findDue(LocalDate(2026, 1, 31)).size)
+        assertEquals(0, repo.findDue(LocalDate(2026, 1, 30)).size)
 
         repo.delete(id)
         assertNull(repo.findById(id))

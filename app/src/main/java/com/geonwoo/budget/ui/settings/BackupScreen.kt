@@ -39,7 +39,7 @@ import org.orbitmvi.orbit.compose.collectAsState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.geonwoo.budget.R
-import com.geonwoo.budget.ui.util.asString
+import com.geonwoo.budget.ui.util.resolveString
 import org.orbitmvi.orbit.compose.collectSideEffect
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -55,7 +55,7 @@ fun BackupScreen(
     val context = LocalContext.current
     vm.collectSideEffect { event ->
         when (event) {
-            is BackupEvent.ShowMessage -> snackbar.showSnackbar(event.message.asString(context))
+            is BackupEvent.ShowMessage -> snackbar.showSnackbar(event.message.resolveString())
         }
     }
 

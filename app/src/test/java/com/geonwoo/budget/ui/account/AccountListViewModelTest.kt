@@ -14,7 +14,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.orbitmvi.orbit.test.testWithInternalState
-import java.time.YearMonth
+import com.geonwoo.budget.util.YearMonth
 
 class AccountListViewModelTest {
 
@@ -33,7 +33,7 @@ class AccountListViewModelTest {
         )
         val vm = AccountListViewModel(
             accountRepo = AccountRepository(FakeAccountDao(accounts, MutableStateFlow(txs))),
-            txRepo = TransactionRepository(FakeTransactionDao(txs, accounts = accounts), fakeContext()),
+            txRepo = TransactionRepository(FakeTransactionDao(txs, accounts = accounts)),
         )
 
         vm.testWithInternalState(this) {
